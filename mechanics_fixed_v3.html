@@ -1,0 +1,2052 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Механика · От нуля до сложных задач</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#192f30;font:16px/1.5 system-ui,sans-serif}header,main{max-width:1380px;margin:auto;padding:0 4vw}header{height:60px;border-bottom:1px solid #bec9bd;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650}header b{font-size:20px;letter-spacing:-1px}header b i{color:#c85132}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08}h1{font:clamp(44px,6vw,88px)/1 Georgia,serif;letter-spacing:-.055em}section.hero{padding:32px 0 25px;display:flex;align-items:end;justify-content:space-between;gap:15px}.hero p{font-size:16px;color:#516562}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:30px}nav{border-top:2px solid #193e39}nav strong,small,.tag{font:700 11px/1.4 monospace;text-transform:uppercase;letter-spacing:.11em}nav strong{display:block;padding:13px 10px}button,select{font:inherit;color:inherit;cursor:pointer}button{background:transparent;border:1px solid #b5c4ba;border-radius:5px;padding:8px 13px}button:hover,select:hover{background:#e2ebe2}button:focus-visible,select:focus-visible{outline:3px solid #d37737}button:disabled{opacity:.42;cursor:default}nav button{width:100%;display:flex;align-items:baseline;gap:12px;border:0;border-top:1px solid #d4dacf;border-radius:0;text-align:left;font-size:14px;padding:10px 8px}nav button span{font:12px monospace;color:#637a70}nav button.active,.play{background:#154c44;color:white}.active span{color:#cde2d3}.play:hover{background:#206455}article{min-width:0}.board{background:#e4eee6;border:1px solid #b7c8b9;border-radius:9px;overflow:hidden}.boardhead{padding:21px 24px 0}.tag{color:#386257}h2{font:clamp(25px,3vw,42px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:4px 0}svg{width:100%;height:auto;max-height:350px;display:block;font-family:system-ui,sans-serif}.controls{border-top:1px solid #b7c8b9;background:#f4f6ed;padding:10px 16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.controls small{margin-left:auto}select{border:1px solid #b5c4ba;background:#fff9;border-radius:5px;padding:7px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.steps button{text-align:left;font-size:13px;line-height:1.25}.steps button.active{border-color:#175748;background:#dceadf}.steps b{display:block;font:12px monospace;color:#467463;margin-bottom:4px}.notes{padding:16px 0 22px}.notes p{max-width:72ch;margin:7px 0 12px}.eq{font:clamp(17px,2vw,24px) Georgia,serif;background:#fffdf6;border-left:3px solid #c86640;padding:12px 16px}h3{font:25px Georgia,serif}.quiz{border-top:1px solid #b5c4ba;padding:17px 0 30px}.quiz p{margin:7px 0}.quiz button{margin:3px 4px 3px 0}.quiz button.chosen{border-color:#234f42;background:#dfebdf}#feedback{font-weight:550}#mobile{display:none}svg text{paint-order:stroke;stroke:#e4eee6;stroke-width:3px;stroke-linejoin:round}svg text.light{stroke:none;fill:white} @media(max-width:850px){.layout{grid-template-columns:1fr}nav{display:none}#mobile{display:block;width:100%;margin-bottom:12px}.hero{flex-wrap:wrap}.steps{gap:4px}.steps button{padding:7px}.boardhead{padding:16px 14px 0}}@media(max-width:480px){.hero p{font-size:14px}.controls{padding:8px;gap:4px}.controls button{padding:7px}.steps button{font-size:12px}header{height:48px}}
+.timebar{width:100%;margin:2px 0 7px;accent-color:#196356;cursor:pointer}.controls small{white-space:nowrap}summary{cursor:pointer;font-weight:650}details{margin-top:20px}.quiz button.chosen{background:#dceadf}.parambox,.reference{margin:22px 0}.parambox{padding:18px;background:#edf0e7;border:1px solid #c4cfbf;border-radius:8px}#settings,#plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px}.param{display:grid;grid-template-columns:1fr 76px;align-items:center;gap:6px;margin-top:12px}.param label{font-size:14px;font-weight:600}.param input[type=number]{min-width:0;width:100%;padding:5px;border:1px solid #aebfb2;border-radius:4px;font:inherit}.param input[type=range]{width:100%;accent-color:#196356}.param small{font-size:10px;text-transform:none;letter-spacing:0}.reference{border-top:2px solid #355e51;padding-top:19px}.reference h4{margin:20px 0 7px}.reference ul{padding-left:22px;margin-top:5px}.reference li{margin:5px 0}.reference dl{margin:0}.reference dl div{border-top:1px solid #d5dfd4;padding:9px 0}.reference dt{font:19px Georgia,serif}.reference dd{margin:3px 0 0;color:#415b51}.hint,figcaption{font-size:14px;color:#4f675e}.hint{margin:6px 0 12px}.reference figure{margin:0;padding:12px;border:1px solid #c1d0c0;border-radius:6px;background:#fcfcf6}.reference figure h4{margin:0}.reference svg text{stroke:none}.reference output{font-family:monospace;font-size:13px}.reference figcaption{margin-top:7px}.quiz{padding-bottom:4px}.energyLegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600;margin-top:8px}.energyLegend span:first-child{color:#196356}.energyLegend span:last-child{color:#356797}.energies dl{margin-top:10px}.energies dt{font-size:17px}.energies dd{font-size:14px}.modebar{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px 2px}.modebar button{font-size:14px}.modebar button[aria-pressed=true]{background:#194f45;color:white;border-color:#194f45}.slidecopy{background:#f8faf2;padding:14px 20px 16px}.slidecopy h3{margin:5px 0}.slidecopy p{margin:8px 0 12px}.slidecopy .eq{font-size:19px}#slides[hidden],#movement[hidden]{display:none}.newLayer{animation:appear .38s ease-out}.newLayer line[stroke-dasharray=""]{stroke-dasharray:500;animation:drawLine .65s ease-out both}@keyframes appear{from{opacity:0}to{opacity:1}}@keyframes drawLine{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.newLayer,.newLayer line[stroke-dasharray=""]{animation:none}}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.05;text-align:center;margin:0 .12em}.frac .num{border-bottom:1px solid currentColor;padding:0 .16em}.frac .den{padding:0 .16em}.sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.1;margin:0 .06em}svg.sqrt-svg{width:.68em;height:auto;max-height:none;align-self:stretch;flex-shrink:0;overflow:visible;margin-right:-1px}.radicand{border-top:1.3px solid currentColor;padding:.1em .16em 0 .12em;display:inline-flex;align-items:center}.vec{position:relative;display:inline-block;padding-top:.16em}.vec::before{content:'→';position:absolute;left:50%;top:-.32em;transform:translateX(-50%);font-size:.58em;line-height:1;font-style:normal;font-weight:400;font-family:system-ui,sans-serif}.controls small{text-transform:none;letter-spacing:0}.storybank{margin:0}.storybank[hidden],#chapterContent[hidden]{display:none}.storyChapterHead{background:#e4eee6;border:1px solid #b7c8b9;border-radius:9px;padding:21px 24px 16px;margin-bottom:16px}.storyChapterHead .modebar{padding:12px 0 0}.storybankIntro{color:#4f675e;margin:8px 0 0}.storyPage{margin:0 0 18px;border:1px solid #b7c8b9;border-radius:8px;background:#e4eee6;padding:18px}.storyGroups{display:grid;gap:14px}.storyGroup{border:1px solid #c1d0c0;border-radius:7px;background:#fcfcf6;padding:12px}.storyGroup h4{margin:0 0 8px;color:#194f45}.storyCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}.storyCard{display:block;width:100%;text-align:left;background:#fffdf8;color:inherit;font:inherit;border:1px solid #d5dfd4;border-radius:6px;padding:10px 12px}.storyCard b{display:block;color:#294944;font:700 12px monospace;letter-spacing:.04em}.storyCard strong{display:block;margin:2px 0 4px}.storyCard>span{display:block;color:#4f675e;font-size:13px}.storyCard em{display:block;color:#356797;font:13px Georgia,serif;margin-top:6px;font-style:normal}.storyCard:hover{background:#e8f0e8;border-color:#9fb6a4}.storyPageHead{display:flex;justify-content:space-between;align-items:start;gap:12px}.storyPage h4{margin:0;color:#194f45}.storyPage p{margin:10px 0;color:#415b51}.storyPage .eq{margin-top:12px}.storyPageNav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}.storyAnimation{margin-top:16px;border:1px solid #b7c8b9;border-radius:8px;overflow:hidden;background:#e4eee6}.storyAnimation svg{max-height:300px}.storyAnimationControls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid #b7c8b9;background:#f4f6ed}.storyAnimationControls input{accent-color:#196356}.storyAnimationControls .storyTime{margin-left:auto;font:12px monospace;text-transform:none;letter-spacing:0}.storyTrap{background:#fdf3eb;border-left:3px solid #bc5132;padding:9px 13px;border-radius:4px;color:#5a2618;margin:10px 0}.storyTrap strong{color:#8c321b}.eq sub,dt sub,dd sub,li sub,.storyCard sub,.storyPage sub{font-size:.72em;line-height:0;vertical-align:sub}</style>
+<header><b><i>↗</i> Атлас физики</b><span>Интерактивный учебник</span></header>
+<main><section class="hero"><h1>Механика</h1><p>От нуля до сложных задач · 16 глав</p></section><select id="mobile" aria-label="Выбрать главу"></select><div class="layout"><nav id="nav" aria-label="Главы"><strong>Содержание</strong></nav><article><div id="chapterContent"><div class="board"><div class="boardhead"><small id="meta"></small><h2 id="title"></h2></div><div class="modebar" role="group" aria-label="Режим просмотра"><button id="modeMotion" aria-pressed="true">Анимация</button><button id="modeSlides" aria-pressed="false">Разбор по шагам</button></div><div id="movement"><svg id="pic" viewBox="0 0 640 258" role="img"><defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#abc0af"/></pattern></defs><rect width="640" height="258" fill="url(#grid)"/><g id="drawing"></g></svg><div class="controls"><input id="scrub" class="timebar" type="range" min="0" max="720" step="1" value="0" aria-label="Положение в анимации"><button id="prev" aria-label="На один кадр назад">←</button><button class="play" id="play">▶ Пуск</button><button id="next" aria-label="На один кадр вперёд">→</button><select id="speed" aria-label="Скорость воспроизведения"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><small id="count"></small></div></div><section id="slides" hidden><svg id="slideGraphic" viewBox="0 0 640 258" role="img"></svg><div class="slidecopy" aria-live="polite"><small id="slideCount"></small><h3 id="slideTitle"></h3><p id="slideText"></p><div class="eq" id="slideFormula"></div></div><div class="controls"><button id="backSlide">← Назад</button><button id="nextSlide" class="play">Далее →</button></div></section></div><section class="parambox"><h3>Параметры опыта</h3><div id="settings"></div></section><details id="quiz" class="quiz"><summary>Самопроверка · отдельная задача</summary><p id="question"></p><div id="options"></div><p id="feedback" aria-live="polite"></p></details><section class="reference"><h3>Разбор опыта</h3><p class="hint">В расчётах g = 10 м/с². Стрелки указывают направления величин; масштабы схем подобраны для наглядности.</p><h4>Векторы на схеме</h4><ul id="vectors"></ul><h4>Формулы</h4><dl id="formulas"></dl><h4>Графики</h4><p class="hint">По горизонтали — физическое время опыта в секундах. Точка отмечает положение на шкале воспроизведения.</p><div id="plots"></div></section></div><section id="storyBankChapter" class="storybank" hidden><div class="storyChapterHead"><small id="storyMeta">Глава 15 / 16</small><h2 id="storyChapterTitle">Сюжеты типовых КИМов</h2><p id="storyChapterIntro" class="storybankIntro">Типовые сюжеты ЕГЭ по механике распределены по уровням КИМ. Выберите карточку, чтобы открыть интерактивную симуляцию, физическую модель и расчётные формулы.</p><div class="modebar" id="storyFilters" role="group" aria-label="Фильтр по уровню КИМ"></div></div><section id="storyViewer" class="storyPage" hidden></section><div id="storyGroups" class="storyGroups"></div></section></article></div></main><script>const lessons=`Кинематика|Координата, скорость и ускорение
+Начало отсчёта|Тележка стартует из точки x = 0 со скоростью 2 м/с вправо. Выберем это направление положительным. Каждую секунду скорость растёт на 2 м/с.|x₀ = 0, v₀ₓ = 2 м/с, aₓ = 2 м/с²
+Координата|За первую секунду тележка проходит 3 м. Наклон касательной к графику координаты равен скорости: с течением времени кривая становится круче.|x(t) = v₀ₓt + aₓt²/2 = 2t + t²
+Скорость|За две секунды скорость возрастает до 6 м/с. Площадь трапеции под графиком скорости за это время равна перемещению.|Δx = (2 + 6) · 2/2 = 8 м
+Ускорение|Горизонтальная прямая на третьем графике означает постоянное ускорение. За три секунды скорость выросла на 6 м/с, а тележка прошла 15 м.|Δvₓ = aₓt = 6 м/с; x(3) = 15 м
+Сколько метров тележка пройдёт именно за третью секунду?|6 м|7 м|9 м|1|Вычтем координату в начале интервала из конечной: 15 − 8 = 7 м.
+
+Падение и бросок|Два движения в поле тяжести
+Падение|Отпустим шар с высоты 5 м без начальной скорости. Направим ось y вверх. Без сопротивления воздуха ускорение направлено вниз на всём пути. Здесь и далее g = 10 м/с².|y = 5 − gt²/2; время падения 1 с
+Бросок|Теперь бросим шар с земли. Начальная скорость имеет две проекции. Горизонтальная остаётся постоянной, вертикальная убывает под действием тяжести.|v₀ₓ = 6 м/с, v₀ᵧ = 10 м/с
+Вершина|Через секунду шар достигает вершины. Вертикальная проекция скорости равна нулю, но шар продолжает двигаться вправо и ускоряться вниз.|vᵧ = 10 − 10t; H = v₀ᵧ²/(2g) = 5 м
+Возвращение|До исходного уровня шар летит две секунды. Перед касанием вертикальная проекция поменяла знак, а горизонтальная сохранила значение.|T = 2v₀ᵧ/g = 2 с; L = v₀ₓT = 12 м
+Каков модуль ускорения в верхней точке?|0 м/с²|6 м/с²|10 м/с²|2|Тяжесть действует и в вершине. Изменение знака vᵧ происходит при постоянном ускорении вниз.
+
+Окружность|Скорость по касательной
+Радиус|Точка движется против часовой стрелки по окружности радиусом 2 м. Расстояние до центра постоянно.|R = 2 м
+Касательная|За равные промежутки точка проходит равные дуги. Модуль скорости постоянен, а её направление в каждой точке совпадает с касательной.|v = 4 м/с
+К центру|Поворот вектора скорости требует ускорения. Оно перпендикулярно скорости и направлено по радиусу к центру.|a = v²/R = 8 м/с²
+Период|За оборот точка проходит длину окружности. Делим путь на скорость и получаем время одного оборота.|T = 2πR/v = π с
+Что произойдёт с ускорением при удвоении скорости на той же окружности?|Вырастет в 4 раза|Вырастет в 2 раза|Сохранится|0|При постоянном R ускорение пропорционально квадрату скорости.
+
+Второй закон Ньютона|От сил к ускорению
+Тело|Ящик массой 2 кг стоит на гладком горизонтальном столе. Рассмотрим силы, приложенные к ящику, в системе отсчёта стола.|m = 2 кг
+Вертикаль|Земля тянет ящик вниз. Стол действует на него вверх силой нормальной реакции N. Вертикального ускорения нет.|N − mg = 0; N = 20 Н
+Горизонталь|Приложим силу 6 Н вправо. По горизонтали других сил нет, поэтому равнодействующая направлена вправо.|ΣFₓ = 6 Н
+Разгон|Разделим проекцию равнодействующей на массу. При постоянной силе скорость растёт линейно. Через две секунды после старта ящик движется со скоростью 6 м/с.|aₓ = ΣFₓ/m = 3 м/с²; vₓ = aₓt
+Как изменится ускорение при той же силе, если масса станет 4 кг?|До 6 м/с²|До 1,5 м/с²|До 12 м/с²|1|Удвоение массы уменьшает ускорение вдвое: 6/4 = 1,5 м/с².
+
+Наклонная плоскость|Скольжение с трением
+Оси|Брусок массой 2 кг уже скользит вниз по плоскости под углом 30°. Выберем ось x вниз по склону, ось n по нормали наружу.|α = 30°, μ = 0,20
+Проекции|Тяжесть направлена вертикально. Её составляющая вдоль склона разгоняет брусок, а составляющая внутрь плоскости прижимает его к опоре.|Fтяж,x = mg sin α = 10 Н; Fтяж,n = −mg cos α
+Трение|Реакция опоры уравновешивает нормальную составляющую тяжести. Сила трения скольжения направлена вверх по плоскости.|N = mg cos α ≈ 17,3 Н; Fтр = μN ≈ 3,46 Н
+Ускорение|Вычтем силу трения из скатывающей составляющей. Положительный результат означает ускорение вниз по склону.|aₓ = g(sin α − μ cos α) ≈ 3,27 м/с²
+Куда направлено трение, если толкнуть брусок вверх и он ещё движется вверх?|Вверх по склону|По нормали|Вниз по склону|2|Трение скольжения направлено против скорости бруска относительно плоскости.
+
+Нити и блоки|Два груза на одной нити
+Связь|Грузы 2 и 3 кг соединены лёгкой нерастяжимой нитью через идеальный неподвижный блок. При натянутой нити перемещения грузов равны по модулю.|m₁ = 2 кг; m₂ = 3 кг
+Лёгкий груз|После отпускания лёгкий груз поднимается. Для него зададим положительное направление вверх. Натяжение превышает тяжесть.|T − m₁g = m₁a
+Тяжёлый груз|Для правого груза положительное направление вниз. Натяжение одной и той же идеальной нити с обеих сторон одинаково.|m₂g − T = m₂a
+Система|Сложим уравнения, чтобы исключить натяжение. Затем подставим ускорение в уравнение лёгкого груза.|a = (m₂ − m₁)g/(m₁ + m₂) = 2 м/с²; T = 24 Н
+Как поведут себя равные грузы, если отпустить их из покоя?|Останутся в покое|Оба опустятся|Левый поднимется|0|При равных массах разность сил тяжести равна нулю и ускорения нет.
+
+Импульс и удар|Когда тележки сцепляются
+До удара|Тележка 2 кг движется вправо со скоростью 3 м/с к неподвижной тележке массой 1 кг. Положительное направление вправо.|p₁ₓ = m₁v₁ₓ = 6 кг·м/с; p₂ₓ = 0
+Сближение|Сопротивлением пренебрегаем. Внешний горизонтальный импульс для пары равен нулю.|pₓ системы = 6 кг·м/с
+Контакт|Во время удара тележки действуют друг на друга с равными противоположными силами. Импульс первой убывает ровно настолько, насколько растёт импульс второй.|Δp₁ₓ = −Δp₂ₓ
+После удара|Сцепившиеся тележки движутся с общей скоростью. Кинетическая энергия уменьшается из-за деформации и нагрева.|u = (m₁v₁ₓ + m₂v₂ₓ)/(m₁ + m₂) = 2 м/с
+На сколько уменьшилась кинетическая энергия пары?|На 6 Дж|На 3 Дж|На 9 Дж|1|До удара энергия равна 2 · 3²/2 = 9 Дж, после удара 3 · 2²/2 = 6 Дж.
+
+Энергия и петля|Хватит ли высоты для петли?
+Старт|Маленькая шайба скользит без трения по внутренней стороне дорожки. Отпускаем её с высоты h над нижней точкой петли радиусом R. Вращение шайбы не учитываем.|E = mgh
+Низ петли|При спуске работа тяжести переходит в кинетическую энергию. Реакция дорожки перпендикулярна скорости и работы не совершает.|Aтяж = mgh = mv²низ/2
+Верх петли|В вершине тяжесть и реакция дорожки направлены к центру. На границе сохранения контакта реакция обращается в ноль.|mg + N = mv²верх/R; v²верх ≥ gR
+Порог|Между стартом и вершиной сохраняется механическая энергия. Для минимальной высоты подставим предельную скорость в вершине.|mgh = 2mgR + mgR/2; hₘᵢₙ = 2,5R
+При R = 0,8 м с какой минимальной высоты нужно отпустить шайбу?|1,6 м|0,8 м|2,0 м|2|hₘᵢₙ = 2,5 · 0,8 = 2 м. В вершине ещё нужна кинетическая энергия для движения по окружности.
+
+Рычаги|Равновесие на опоре
+Опора|Лёгкий горизонтальный стержень может поворачиваться на опоре O. Относительно O реакция опоры не создаёт момента.|M = Fd, где d — плечо силы
+Левое плечо|Слева на расстоянии 0,30 м от опоры действует вертикальная сила 20 Н. Она стремится повернуть рычаг против часовой стрелки.|M₁ = +20 · 0,30 = +6 Н·м
+Правое плечо|Справа приложена сила 30 Н. Для равновесия её момент должен компенсировать момент левой силы.|20 · 0,30 − 30d₂ = 0; d₂ = 0,20 м
+Баланс сил|При таком положении линии действия обеих сил дают равные по модулю моменты. Для полного равновесия сумма вертикальных сил тоже равна нулю.|N = F₁ + F₂ = 50 Н
+Что станет с моментом силы, если её линию действия провести через O?|Станет нулём|Удвоится|Сохранится|0|Плечо — кратчайшее расстояние от оси до линии действия. Здесь это расстояние равно нулю.
+
+Жидкости|Почему тело всплывает?
+Давление|В покоящейся воде давление растёт с глубиной. На глубине 0,20 м добавка к атмосферному давлению составляет 2000 Па.|p = p₀ + ρgh; ρводы = 1000 кг/м³
+Выталкивание|У полностью погружённого бруска объёмом 1 л давление на нижнюю грань больше давления на верхнюю. Результирующая сил давления направлена вверх.|Fₐ = ρводы gVпогр = 10 Н
+Всплытие|Масса бруска 0,60 кг, поэтому тяжесть равна 6 Н. В момент отпускания из покоя результирующая сила равна 4 Н вверх.|ΣFᵧ = Fₐ − mg = 4 Н
+Плавание|После затухания колебаний брусок плавает в равновесии. Из воды выступает часть объёма, и вытесняется объём воды, масса которого равна массе бруска.|Vпогр = m/ρводы = 0,60 л; Vпогр/V = 60 %
+Какой объём того же бруска погрузится в жидкость плотностью 1200 кг/м³?|0,72 л|0,50 л|1,00 л|1|Vпогр = 0,60/1200 = 0,00050 м³ = 0,50 л.
+
+Маятники|Два вида колебаний
+Отклонение|Отведём груз на лёгкой нити длиной 1 м на малый угол и отпустим. Касательная составляющая тяжести направлена к нижней точке.|Fτ = −mg sin θ ≈ −mgθ
+Нижняя точка|В нижней точке скорость максимальна. Касательная составляющая ускорения равна нулю, но есть ускорение к подвесу.|Tмаятника ≈ 2π√(ℓ/g) ≈ 1,99 с
+Пружина|На гладком столе оттянем груз 0,5 кг вправо от положения равновесия. Упругая сила направлена влево и пропорциональна смещению.|Fₓ = −kx; k = 50 Н/м
+Проход центра|В положении равновесия пружины сила равна нулю. Груз проходит центр с максимальной скоростью и продолжает двигаться по инерции.|Tпруж = 2π√(m/k) ≈ 0,63 с
+Как изменится период пружинного маятника, если массу увеличить вчетверо?|Возрастёт в 4 раза|Уменьшится вдвое|Возрастёт вдвое|2|В формуле периода масса находится под квадратным корнем: √4 = 2.
+
+Удар и пружина|Одна задача, два этапа
+До контакта|Тележка массой 1 кг движется вправо со скоростью 6 м/с. Вторая тележка массой 2 кг покоится перед ненапряжённой пружиной. Стол гладкий.|pₓ = 6 кг·м/с; k = 300 Н/м
+Сцепление|Тележки сцепляются. За короткое время удара пружина почти не деформируется, её импульсом пренебрегаем. Общую скорость находим из сохранения импульса.|u = m₁v/(m₁ + m₂) = 2 м/с
+Сжатие|После удара пружина тормозит тележки. Их горизонтальный импульс меняется, а кинетическая энергия пары переходит в энергию упругой деформации.|Eпосле = (m₁ + m₂)u²/2 = 6 Дж
+Остановка|В момент максимального сжатия обе тележки на мгновение останавливаются. Дальше пружина начнёт разжиматься.|kx²/2 = 6 Дж; xₘₐₓ = √(12/300) = 0,20 м
+Сколько энергии перешло во внутреннюю энергию при сцеплении?|12 Дж|6 Дж|18 Дж|0|До удара тележки имели 18 Дж, сразу после — 6 Дж. Разность 12 Дж относится к удару.`.split('\n\n').map(s=>s.split('\n').map(r=>r.split('|')));
+const $ = id => document.getElementById(id);
+const green='#196356',red='#bc5132',blue='#356797',ink='#294944',dim='#738a7b',sand='#e9b172';
+const line=(x,y,X,Y,c=ink,w=2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const label=(x,y,s,c=ink,size=15)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'">'+s+'</text>';
+const circle=(x,y,r,fill=sand,stroke=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+const path=(d,fill='none',c=ink,w=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+const box=(x,y,w,h,fill=sand)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+fill+'" stroke="'+ink+'" stroke-width="2"/>';
+function arrow(x,y,dx,dy,s,c=red,lx,ly){let X=x+dx,Y=y+dy,a=Math.atan2(dy,dx),h=Math.min(9,Math.hypot(dx,dy)/3);return line(x,y,X,Y,c,3)+path('M'+X+' '+Y+'l'+(-h*Math.cos(a-.48))+' '+(-h*Math.sin(a-.48))+'L'+(X-h*Math.cos(a+.48))+' '+(Y-h*Math.sin(a+.48))+'Z',c,c)+label(lx??X+5,ly??Y-5,s,c)}
+const floor=(y)=>line(55,y,585,y,dim,3);
+function cart(x,y,w=54,col=sand){return box(x-w/2,y-26,w,20,col)+circle(x-w/2+11,y-4,5,ink)+circle(x+w/2-11,y-4,5,ink)}
+function coil(x,X,y){let s='M'+x+' '+y+'h8';for(let i=0;i<16;i++)s+=' L'+(x+8+(X-x-16)*(i+.5)/16)+' '+(y+(i%2?9:-9));return path(s+' L'+(X-8)+' '+y+'H'+X,'none',ink,2.5)}
+function vcoil(x,y,Y){let s='M'+x+' '+y+'v6';const n=14,span=Y-y-12;for(let i=0;i<n;i++)s+=' L'+(x+(i%2?8:-8))+' '+(y+6+span*(i+.5)/n);return path(s+' L'+x+' '+(Y-6)+'V'+Y,'none',ink,2.3)}
+const pi=Math.PI;
+const fmt=n=>n.toFixed(2).replace('.',',');
+const formulaSubscripts={
+  'v0x':'v₀ₓ','v0y':'v₀ᵧ','a0x':'a₀ₓ','x0':'x₀','y0':'y₀',
+  'v0':'v₀','a0':'a₀','m1':'m₁','m2':'m₂','v1':'v₁','v2':'v₂',
+  'p1':'p₁','p2':'p₂','F1':'F₁','F2':'F₂','d1':'d₁','d2':'d₂',
+  'E1':'E₁','E2':'E₂','T1':'T₁','T2':'T₂','Fx':'Fₓ','Fy':'Fᵧ',
+  'ax':'aₓ','ay':'aᵧ','vx':'vₓ','vy':'vᵧ'
+};
+function typesetFormula(value){
+  let result=String(value);
+  Object.entries(formulaSubscripts).sort((a,b)=>b[0].length-a[0].length).forEach(([plain,unicode])=>{
+    result=result.replace(new RegExp('(?<![A-Za-zА-Яа-яЁё0-9])'+plain+'(?![A-Za-zА-Яа-яЁё0-9])','g'),unicode);
+  });
+  return result;
+}
+function escapeFormulaHtml(value){
+  return String(value)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;');
+}
+const sqrtSvg='<svg class="sqrt-svg" viewBox="0 0 12 22" preserveAspectRatio="none" aria-hidden="true"><path d="M1 13L4 13L6.8 20.5L11.5 1" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+function wrapSqrt(inner){return '<span class="sqrt">'+sqrtSvg+'<span class="radicand">'+inner+'</span></span>';}
+function renderFormulaAtom(source){
+  const tok='(?:<span class="vec">[^<>]+<\\/span>|[A-Za-zА-Яа-яЁёα-ωΑ-ΩℓΔ0-9₀-₉ₓᵧₙₘₐₑₒᵢᵣ²³′]+(?:<sub>[^<>]+<\\/sub>)?)+';
+  const grp='(?:\\([^()]+\\)|[^()])+';
+  const r0=new RegExp('('+tok+'\\([^()]+\\)|\\([^()]+\\)'+tok+')\\/\\(('+grp+')\\)','g');
+  const r0b=new RegExp('('+tok+'\\([^()]+\\)|\\([^()]+\\)'+tok+')\\/('+tok+')','g');
+  const r1=new RegExp('\\(([^()]+)\\)\\/\\(('+grp+')\\)','g');
+  const r2=new RegExp('\\(([^()]+)\\)\\/('+tok+')','g');
+  const r3=new RegExp('('+tok+')\\/\\(('+grp+')\\)','g');
+  const r4=new RegExp('('+tok+')\\/('+tok+')','g');
+  for(let i=0;i<3;i++){
+    source=source.replace(r0,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    source=source.replace(r0b,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    source=source.replace(r1,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    source=source.replace(r2,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    source=source.replace(r3,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    source=source.replace(r4,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+  }
+  return source;
+}
+function replaceSqrtBalanced(text,openCh,closeCh){
+  let out='',i=0;
+  while(i<text.length){
+    if(text[i]==='√'&&text[i+1]===openCh){
+      let depth=1,j=i+2;
+      while(j<text.length&&depth>0){
+        if(text[j]===openCh)depth++;
+        else if(text[j]===closeCh)depth--;
+        j++;
+      }
+      if(depth===0){
+        const inner=renderFormulaAtom(replaceSqrtBalanced(replaceSqrtBalanced(text.slice(i+2,j-1),'[',']'),'(',')'));
+        out+=wrapSqrt(inner);
+        i=j;
+        continue;
+      }
+    }
+    out+=text[i++];
+  }
+  return out;
+}
+function renderFormulaHtml(value){
+  let source=typesetFormula(value);
+  const protectedParts=[];
+  const protect=(text)=>{
+    const index=protectedParts.push(text)-1;
+    return '§'+index+'§';
+  };
+
+  source=source.replace(/(?:кг\/м³|кг\/м²|кг\/м|м\/с²|м\/с|Н·с\/м|Н\/м|с\/м)/g,protect);
+  source=escapeFormulaHtml(source);
+  source=source.replace(/([A-Za-zА-Яа-яЁёα-ωΑ-Ω])\u20d7/g,'<span class="vec">$1</span>');
+  source=source.replace(/_\{([^{}]+)\}/g,'<sub>$1</sub>');
+  source=source.replace(/_([A-Za-zА-Яа-яЁё0-9]+)/g,'<sub>$1</sub>');
+
+  source=replaceSqrtBalanced(source,'[',']');
+  source=replaceSqrtBalanced(source,'(',')');
+  source=source.replace(/√([A-Za-zА-Яа-яЁёα-ωΑ-Ωℓ0-9₀-₉]+)/g,(_,inside)=>wrapSqrt(inside));
+  source=renderFormulaAtom(source);
+
+  source=source.replace(/§(\d+)§/g,(_,index)=>protectedParts[Number(index)]);
+  return source;
+}
+function vec(x,y,dx,dy,name,color=green){
+  if(Math.hypot(dx,dy)<1.5)return '';
+  return arrow(x,y,dx,dy,name,color);
+}
+// Parameterize the loop by elapsed travel time using conservation of energy.
+const loopTimes=[0];
+for(let i=1;i<=720;i++){
+  const angle=(i-.5)*2*pi/720;
+  loopTimes.push(loopTimes[i-1]+2*pi/720/Math.sqrt(3+2*Math.cos(angle)));
+}
+function loopAngle(f){
+ const t=f*loopTimes[720];let lo=0,hi=720;
+ while(hi-lo>1){let mid=(lo+hi)>>1;if(loopTimes[mid]<=t)lo=mid;else hi=mid}
+ return 2*pi*(lo+(t-loopTimes[lo])/(loopTimes[hi]-loopTimes[lo]))/720;
+}
+const rampTimes=[0];
+for(let i=1;i<=360;i++){
+ const z=(i-.5)/360,u=z*z;
+ const length=Math.hypot(293,350*(1-u));
+ rampTimes.push(rampTimes[i-1]+2*length/(360*Math.sqrt(350*(2-u))));
+}
+const loopSeconds=Math.sqrt(70)*loopTimes[720];
+const splitTime=rampTimes[360]/(rampTimes[360]+loopSeconds);
+function rampParameter(f){
+ const time=f*rampTimes[360];
+ let lo=0,hi=360;while(hi-lo>1){let mid=(lo+hi)>>1;if(rampTimes[mid]<=time)lo=mid;else hi=mid}
+ return ((lo+(time-rampTimes[lo])/(rampTimes[hi]-rampTimes[lo]))/360)**2;
+}
+// [key, caption, unit, initial, minimum, maximum, slider increment]
+const mass=(key='m',title='Масса',value=2)=>[key,title,'кг',value,.1,10,.1];
+const settings=[
+ [mass('m','Масса тележки',1),['x0','Начальная координата','м',0,-8,8,.1],['v','Проекция начальной скорости','м/с',2,-6,6,.1],['a','Проекция ускорения','м/с²',2,-4,4,.1]],
+ [mass('m','Масса шара',1),['alpha','Угол броска','°',59,5,85,1],['v','Начальная скорость','м/с',11.66,4,14,.1]],
+ [mass('m','Масса тела',1),['R','Радиус','м',2,.5,5,.1],['v','Скорость','м/с',4,1,8,.1]],
+ [mass(),['F','Сила тяги','Н',6,0,20,.1]],
+ [mass(),['alpha','Угол наклона','°',30,0,75,1],['mu','Коэффициент трения','',.2,0,1,.01]],
+ [mass('m','Левый груз',2),mass('b','Правый груз',3)],
+ [mass('m','Первая тележка',2),mass('b','Вторая тележка',1)],
+ [mass('m','Масса шайбы',1),['R','Радиус петли','м',1,.3,3,.1]],
+ [mass('m','Левый груз',2),['d','Левое плечо','м',.3,.1,.4,.01],['beta','Угол правой силы','°',90,20,160,1]],
+ [['m','Масса бруска','кг',.6,.1,.95,.01],['rho1','Плотность жидкости 1','кг/м³',800,600,1400,10],['rho2','Плотность жидкости 2','кг/м³',1000,600,1600,10]],
+ [mass('bob','Груз на нити',1),['alpha','Начальный угол нити','°',10,1,15,.1]],
+ [mass('m','Первая тележка',1),mass('b','Вторая тележка',2),['k','Жёсткость','Н/м',300,50,600,1]],
+ [mass('m','Масса шара',1),['height','Высота отпускания','м',5,1,10,.1]],
+ [mass('m','Груз на пружине',.5)]
+];
+const params=settings.map(group=>Object.fromEntries(group.map(([key,,,v])=>[key,v])));
+const gravity=10;
+const floatPath=[];
+function floatSolution(){
+ const m=params[9].m;floatPath.length=0;let y=-.12,v=0;
+ for(let i=0;i<=2000;i++){
+  const fraction=Math.min(1,Math.max(0,.5-y/.1));
+  floatPath.push([y,v,fraction]);v+=(10*fraction-m*gravity-4*v)/m*.005;y+=v*.005;
+ }
+}
+floatSolution();
+function state(n,p){
+ const {m,b,v,a,F,alpha,R,mu,k,d}=params[n],g=gravity,rad=(alpha||0)*pi/180;
+ switch(n){
+ case 0:{
+  const x0=params[n].x0;
+  const t=3*p;
+  const vx=v+a*t;
+  const displacement=v*t+a*t*t/2;
+  let path=Math.abs(displacement),turningTime=null;
+  if(a!==0&&v*a<0){
+    const candidate=-v/a;
+    if(candidate>0&&candidate<t){
+      turningTime=candidate;
+      const firstPart=Math.abs(v*candidate+a*candidate*candidate/2);
+      const secondDuration=t-candidate;
+      const secondPart=Math.abs((v+a*candidate)*secondDuration+a*secondDuration*secondDuration/2);
+      path=firstPart+secondPart;
+    }
+  }
+  return {t,x:x0+displacement,x0,displacement,path,v:vx,a,turningTime}
+}
+ case 1:{const vx=v*Math.cos(rad),vy0=v*Math.sin(rad),T=2*vy0/g,t=p*T;
+ return {t,T,x:vx*t,y:Math.max(0,vy0*t-g*t*t/2),vx,vy:vy0-g*t}}
+ case 12:{const h0=params[n].height,t=p*Math.sqrt(2*h0/g);
+ return {t,y:Math.max(0,h0-g*t*t/2),vy:-g*t}}
+ case 2:return {t:2*pi*R*p/v,angle:2*pi*p,v,a:v*v/R};
+ case 3:{let a=F/m,t=2*p;return {t,a,v:a*t,x:a*t*t/2,N:m*g}}
+ case 4:{let N=m*g*Math.cos(rad),drive=m*g*Math.sin(rad),a=(drive-mu*N)/m,t=1.5*p,dt=a<0?Math.min(t,-1/a):t;
+ return {t,rad,N,fr:t>dt?drive:mu*N,a:t>dt?0:a,v:Math.max(0,1+a*dt),x:dt+a*dt*dt/2}}
+ case 5:{let a=(b-m)*g/(m+b),t=p;return {t,a,x:a*t*t/2,T:m*(g+a)}}
+ case 6:case 11:{let spring=n===11,v0=spring?6:3,u=m*v0/(m+b),w=spring?Math.sqrt(k/(m+b)):0,hit=1.5/v0,
+ t=p*(hit+(spring?pi/w:1)),dt=Math.max(0,t-hit),contact=t>=hit,
+ x=contact?(spring?u*Math.sin(w*dt)/w:u*dt):v0*t-1.5;
+ return {t,x,contact,v:contact?(spring?u*Math.cos(w*dt):u):v0,force:spring&&contact?-k*x:0,u,v0,w}}
+ case 7:{let ramp=p<splitTime,theta=ramp?0:loopAngle((p-splitTime)/(1-splitTime)),u=ramp?rampParameter(p/splitTime):1;
+ let h=ramp?2.5*R*(1-u)**2:R*(1-Math.cos(theta)),v=Math.sqrt(Math.max(0,2*g*(2.5*R-h)));
+ return {t:p*(rampTimes[360]+loopSeconds)*Math.sqrt(R/(70*g)),u,theta,ramp,h,v,E:m*g*h}}
+ case 8:{
+  const t=2*p,F1=m*g*p,beta=params[n].beta*pi/180,r2=.2;
+  const sinBeta=Math.max(.2,Math.sin(beta)),M1=F1*d,F2=M1/(r2*sinBeta);
+  const forceX=F2*Math.cos(beta),forceY=F2*Math.sin(beta);
+  return {t,F1,F2,beta,M1,M2:F2*r2*sinBeta,reactionX:-forceX,reactionY:F1+forceY}
+}
+ case 9:{
+  if(fluidMode==='communicating'){
+    const rho1=params[n].rho1,rho2=params[n].rho2,h1=.12,h2=h1*rho1/rho2,pressure=rho1*gravity*h1;
+    return {t:2*p,h1,h2,rho1,rho2,pressure};
+  }
+  const z=p*2000,i=Math.min(1999,Math.floor(z)),f=z-i;
+  const [y,v,frac]=floatPath[i].map((value,index)=>value+(floatPath[i+1][index]-value)*f);
+  return {t:10*p,y,v,B:10*frac,drag:-4*v}
+}
+ case 10:{
+  const t=2*p,wn=Math.sqrt(g),bob=params[n].bob;
+  const angle=rad*Math.cos(wn*t),av=-rad*wn*Math.sin(wn*t);
+  return {t,angle,av,stringU:bob*g*angle*angle/2,stringK:bob*av*av/2};
+ }
+ case 13:{
+  const t=2*p,w=Math.sqrt(50/m),x=.04*Math.cos(w*t),v=-.04*w*Math.sin(w*t);
+  return {t,x,v,springU:50*x*x/2,springK:m*v*v/2};
+ }
+ }
+}
+function loopDrawing(R){
+ const radius=Math.min(25*R,64),bottom=200;
+ return {radius,bottom,centerY:bottom-radius,marker:Math.min(6,radius*.23)};
+}
+function draw(n,p){
+ const q=state(n,p),{m,b,R,alpha,d,k}=params[n],g=gravity;
+ let s='',x,y;
+ switch(n){
+ case 0:{
+  const end=state(n,1),xs=[0,q.x0,end.x];
+  if(params[n].a!==0){
+   const tc=-params[n].v/params[n].a;
+   if(tc>0&&tc<3)xs.push(q.x0+params[n].v*tc+params[n].a*tc*tc/2);
+  }
+  const minX=Math.min(...xs),maxX=Math.max(...xs),span=Math.max(4,maxX-minX);
+  const toX=val=>96+448*(val-minX)/span;
+  x=toX(q.x);const zeroX=toX(0);
+  const vLen=Math.max(-95,Math.min(95,7*q.v));
+  s=floor(165)+line(zeroX,156,zeroX,175,dim,1.5,'3 3')+label(zeroX-12,190,'0',dim,12)
+   +cart(x,164)+vec(x,146,vLen,0,'vₓ')
+   +label(70,214,'x = '+fmt(q.x)+' м   ·   Δx = '+fmt(q.displacement)+' м   ·   s = '+fmt(q.path)+' м');break}
+ case 1:{
+  const physRange=Math.max(.1,q.vx*q.T),physH=Math.max(.1,g*q.T*q.T/8);
+  const scale=Math.min(15,430/physRange,140/physH);
+  const base=198,start=Math.max(70,Math.min(140,(640-scale*physRange)/2));
+  const range=scale*physRange,h=scale*physH;
+  x=start+scale*q.x;y=base-scale*q.y;
+  s=floor(base+8)+path('M'+start+' '+base+' q'+range/2+' '+(-2*h)+' '+range+' 0','none',dim)+circle(x,y,8)
+   +vec(x,y,3*q.vx,-3*q.vy,'v')+vec(x,y,0,34,'g',blue);break}
+ case 12:{const y=192-15*q.y,x=303;
+ s=floor(200)+arrow(198,196,0,-153,'y',dim)+line(x,192-15*params[n].height,x,192,dim,1,'4 4')+circle(x,y,8)
+ +arrow(x,y,0,37,'g',blue,x+14,y+35)
+ +label(357,y-8,'vᵧ = '+fmt(q.vy)+' м/с');
+ break}
+ case 2:{let c=Math.cos(q.angle),b=Math.sin(q.angle),r=58+6*R;x=320+r*c;y=130-r*b;
+ s=circle(320,130,r,'none',dim)+line(320,130,x,y,dim,1,'5 4')+circle(x,y,9)+vec(x,y,-7*q.v*b,-7*q.v*c,'v')+vec(x,y,-Math.min(64,5*q.a)*c,Math.min(64,5*q.a)*b,'a',blue);break}
+ case 3:{let scale=380/Math.max(6,state(n,1).x);x=102+scale*q.x;y=134;let forceScale=68/Math.max(20,q.N,params[n].F);
+ s=floor(158)+box(x-30,110,60,48)+vec(x,158,0,-q.N*forceScale,'N',blue)+vec(x,y,0,q.N*forceScale,'mg',red)+vec(x+30,y,params[n].F*forceScale,0,'F',red)+vec(x,y-12,Math.min(90,9*q.v),0,'v');break}
+ case 4:{let c=Math.cos(q.rad),sn=Math.sin(q.rad),L=Math.min(370,132/Math.max(.01,sn)),ox=150,oy=71,
+ pos=20+(L-44)*q.x/Math.max(2,state(n,1).x),cx=ox+pos*c,cy=oy+pos*sn;
+ x=cx+14*sn;y=cy-14*c;let fs=58/Math.max(20,m*g);
+ s=path('M'+ox+' '+oy+'l'+L*c+' '+L*sn+'H'+ox+'Z','#c6d6c6',dim)+label(ox+L*c+8,oy+L*sn,fmt(alpha)+'°')+'<g transform="translate('+x+' '+y+') rotate('+alpha+')">'+box(-20,-14,40,28)+'</g>'+vec(x,y,0,m*g*fs,'mg',red)+vec(x,y,q.N*fs*sn,-q.N*fs*c,'N',blue)+vec(x,y,-q.fr*fs*c,-q.fr*fs*sn,'Fтр',red)+vec(x+10*sn,y-10*c,Math.min(65,13*q.v)*c,Math.min(65,13*q.v)*sn,'v');break}
+ case 5:{const maxX=Math.max(1,Math.abs(state(n,1).x));let shift=q.x*Math.min(12,38/maxX),l=133-shift,r=133+shift,fs=48/Math.max(30,m*g,b*g,q.T);
+ s=line(320,15,320,54)+circle(320,55,32,'#c7d7ca')+line(288,55,288,l)+line(352,55,352,r)+circle(320,55,4,ink)+box(268,l,40,32)+box(331,r,42,32,'#9cc8b6')+label(198,l+20,fmt(m)+' кг')+label(398,r+20,fmt(b)+' кг')+vec(281,l+12,0,-q.T*fs,'T',blue)+vec(289,l+12,0,m*g*fs,'m₁g',red)+vec(348,r+12,0,-q.T*fs,'T',blue)+vec(357,r+12,0,b*g*fs,'m₂g',red);break}
+ case 6:case 11:{const spring=n===11,zoom=Math.min(105,135/Math.max(.001,spring?q.u/q.w:q.u));x=307+q.x*zoom;let other=q.contact?x+54:361;
+ s=floor(174)+cart(x,173)+cart(other,173,54,'#9fc9b7')+label(x-20,200,fmt(m)+' кг')+label(other-15,225,fmt(b)+' кг')+vec(x,156,12*q.v,0,q.contact?'u':'v₁');if(spring)s+=coil(other+27,568,157)+line(568,125,568,175,ink,5)+vec(other+27,157,-Math.min(65,Math.abs(q.force)*.6),0,'Fупр',red);break}
+ case 7:{
+  const {radius,bottom,centerY,marker}=loopDrawing(R),centerX=426;
+  // The ramp in the time model spans 293/70 radii and drops 2.5 radii.
+  const span=radius*293/70,startX=centerX-span,startY=bottom-2.5*radius;
+  const track='M'+startX+' '+startY+' Q'+(centerX-span/2)+' '+bottom+' '+centerX+' '+bottom;
+  s=floor(bottom)+path(track,'none',dim,2.4)+circle(centerX,centerY,radius,'none',dim)
+   +line(centerX,centerY,centerX+radius,centerY,dim,1,'4 3')
+   +label(centerX+radius+12,centerY,'R = '+compact(R)+' м');
+  let dx,dy;
+  if(q.ramp){
+   x=startX+span*q.u;y=bottom-2.5*radius*(1-q.u)**2;
+   dx=span;dy=5*radius*(1-q.u);
+  }else{
+   x=centerX+radius*Math.sin(q.theta);y=centerY+radius*Math.cos(q.theta);
+   dx=Math.cos(q.theta);dy=-Math.sin(q.theta);
+  }
+  const scale=5*q.v/Math.hypot(dx,dy);
+  s+=circle(x,y,marker)+vec(x,y,dx*scale,dy*scale,'v')+vec(x,y,0,Math.min(36,12+m*3),'mg',red);break}
+ case 8:{
+  const ox=310,oy=128,leftX=ox-d*500,rightX=410;
+  const beta=q.beta,ux=Math.cos(beta),uy=Math.sin(beta);
+  const maxF1=m*g,maxF2=maxF1*d/(.2*Math.max(.2,Math.sin(beta)));
+  const maxN=Math.hypot(maxF2*ux,maxF1+maxF2*uy);
+  const fs=74/Math.max(40,maxF1,maxF2,maxN);
+  const proj=(ox-rightX)*ux,footX=rightX+proj*ux,footY=oy+proj*uy;
+  const d2=.2*Math.sin(beta);
+  s=path('M310 131l-22 40h44Z','#becfc2')+line(85,128,510,128,ink,6)+circle(ox,oy,4,ink)+label(318,158,'O')
+   +line(leftX,100,ox,100,dim,1.2,'4 4')+label((leftX+ox)/2-10,94,'d₁',dim,13)
+   +line(rightX-95*ux,oy-95*uy,rightX+115*ux,oy+115*uy,dim,1.4,'5 4')
+   +line(ox,oy,footX,footY,green,2.4)+circle(footX,footY,3,green)
+   +label((ox+footX)/2-4,(oy+footY)/2-8,'d₂',green,13)
+   +vec(leftX,oy,0,q.F1*fs,'F₁',red)
+   +vec(rightX,oy,q.F2*ux*fs,q.F2*uy*fs,'F₂',red)
+   +vec(ox,oy,q.reactionX*fs,-q.reactionY*fs,'N',blue)
+   +label(85,222,'M₁ = M₂ = '+compact(q.M1)+' Н·м   ·   d₂ = '+compact(d2)+' м   ·   β = '+compact(params[n].beta)+'°',ink,13);
+  break
+ }
+ case 9:{
+ if(fluidMode==='communicating'){
+  const top=34,bottom=212,baseY=182,xL=195,xR=445,w=44;
+  const maxH=Math.max(q.h1,q.h2,.16),pxPerM=126/maxH;
+  const yL=baseY-q.h1*pxPerM,yR=baseY-q.h2*pxPerM;
+  const yMid=baseY;
+  // Liquid 1 (left column above interface) and Liquid 2 (bottom channel + right column)
+  const liq1='M'+(xL-w/2)+' '+yL+'H'+(xL+w/2)+'V'+yMid+'H'+(xL-w/2)+'Z';
+  const liq2='M'+(xL-w/2)+' '+yMid+'V'+bottom+'H'+(xR+w/2)+'V'+yR+'H'+(xR-w/2)+'V'+baseY+'H'+(xL+w/2)+'V'+yMid+'Z';
+  const outer='M'+(xL-w/2)+' '+top+'V'+bottom+'H'+(xR+w/2)+'V'+top;
+  const inner='M'+(xL+w/2)+' '+top+'V'+baseY+'H'+(xR-w/2)+'V'+top;
+  s=path(liq2,'#b7d9d4','#77aba2',1)+path(liq1,'#ebd2a7','#c2995c',1)
+   +path(outer,'none',ink,3.5)+path(inner,'none',ink,3.5)
+   +line(xL-45,yMid,xR+45,yMid,green,1.8,'6 4')
+   +line(xL-36,yL,xL-36,yMid,red,1.6)+label(xL-98,(yL+yMid)/2+4,'h₁='+compact(q.h1)+'м',red,12)
+   +line(xR+36,yR,xR+36,yMid,blue,1.6)+label(xR+44,(yR+yMid)/2+4,'h₂='+compact(q.h2)+'м',blue,12)
+   +label(xL-12,yL-8,'ρ₁='+q.rho1,red,12)+label(xR-16,yR-8,'ρ₂='+q.rho2,blue,12)
+   +label(250,yMid-10,'p₁ = p₂ = '+compact(q.pressure)+' Па',green,13)
+   +label(256,bottom+24,'U-образная трубка',dim,13);
+  break;
+ }
+ const cy=115-q.y*350,y=cy-17.5;s=path('M130 115H510V225H130Z','#b7d9d4','#b7d9d4')+path('M130 52V225H510V52','none',ink,3)+box(280,y,77,35)+line(130,115,510,115,blue,1.5)+vec(294,cy,0,-4*q.B,'Fₐ',blue)+vec(323,cy,0,4*m*g,'mg',red)+vec(350,cy,0,-4*q.drag,'Fс',ink);break
+}
+ case 10:{
+  const cx=320,cy=34,len=154;x=cx+len*Math.sin(q.angle);y=cy+len*Math.cos(q.angle);
+  s=line(cx-47,cy,cx+47,cy,ink,4)+line(cx,cy,cx,cy+len+14,dim,1,'4 4')+line(cx,cy,x,y)+circle(cx,cy,4,ink)+circle(x,y,11)+vec(x,y,68*q.av*Math.cos(q.angle),-68*q.av*Math.sin(q.angle),'v');
+  break}
+ case 13:{
+  x=337+1800*q.x;
+  s=line(139,100,139,169,ink,5)+line(139,170,526,170,dim,3)+line(337,84,337,189,dim,1,'4 4')+label(319,209,'x = 0')+coil(139,x-24,148)+box(x-24,127,48,42)+vec(x,135,75*q.v,0,'v')+vec(x-24,149,-1000*q.x,0,'Fупр',red);
+  break}
+ }
+ return s;
+}
+// One entry per chapter: vector legend, equations, and time plots.
+const guides=[
+ [
+ ['vₓ — горизонтальная скорость тележки. Стрелка вправо показывает положительное направление оси x.'],
+ ['x = x₀ + v₀ₓt + aₓt²/2|Координата складывается из начальной координаты, перемещения с начальной скоростью и добавки от постоянного ускорения.','vₓ = v₀ₓ + aₓt|Знак проекции скорости определяет направление движения вдоль оси x.','Δx = x − x₀|Перемещение может быть отрицательным.','s = ∫₀ᵗ |vₓ(τ)|dτ|Путь равен площади под графиком модуля скорости.'],
+ [['x','x','м','Координата может быть отрицательной.'],['v','vₓ','м/с','Площадь под графиком vₓ(t) даёт перемещение.'],['a','aₓ','м/с²','Ускорение равно наклону графика скорости.'],['path','s','м','Путь возрастает как площадь под графиком |vₓ(t)|.']]
+ ],[
+ ['v — скорость шара по касательной к траектории. В вершине остаётся горизонтальная составляющая.','g — ускорение шара в полёте, направлено вертикально вниз. Обе стрелки начинаются в центре шара.'],
+ ['vₓ = v₀ cos α; vᵧ = v₀ sin α − gt|Угол α отсчитывается от горизонтали. Горизонтальная проекция скорости постоянна.',
+ 'x = vₓt; y = v₀ sin α · t − gt²/2|Координаты отсчитываются от точки броска. Последний кадр — момент непосредственно перед касанием земли.'],
+ [['y','y','м','В вершине траектории высота максимальна.'],['vy','vᵧ','м/с','При подъёме проекция положительна, в вершине равна нулю, при спуске отрицательна.']]
+ ],[
+ ['v — скорость по касательной, перпендикулярной радиусу.','a — ускорение к центру окружности. Оно поворачивает вектор скорости.'],
+ ['a = v²/R|При заданной скорости меньший радиус R требует большего ускорения.','φ = vt/R; T = 2πR/v|Угол φ измеряется в радианах. За период T тело совершает полный оборот.'],
+ [['angle','φ','рад','Прямая растёт равномерно: одинаковое время соответствует одинаковому углу поворота.'],['a','a','м/с²','Модуль ускорения постоянен, хотя его направление непрерывно меняется.']]
+ ],[
+ ['F — внешняя сила тяги вправо.','mg — сила тяжести вниз.','N — реакция горизонтальной опоры вверх.','v — скорость ящика. При старте из покоя длина стрелки равна нулю.'],
+ ['N = mg|По вертикали ускорения нет. Опора компенсирует силу тяжести.','a = F/m|На гладком столе тяга равна горизонтальной равнодействующей. При той же тяге более массивный ящик разгоняется медленнее.','v = at; x = at²/2|Ящик стартует из покоя. Движение показано за две физические секунды.'],
+ [['v','v','м/с','Наклон прямой равен F/m. Сравните наклон при разных массах и одной тяге.']]
+ ],[
+ ['mg — сила тяжести, всегда вертикальна.','N — реакция опоры, перпендикулярна склону.','Fтр — сила трения вверх по склону при движении вниз.','v — скорость вдоль поверхности; при остановке стрелка исчезает.'],
+ ['N = mg cos α|Опора компенсирует составляющую тяжести поперёк плоскости.',
+ 'Fтр = μN; a = g(sin α − μ cos α)|При скольжении из составляющей тяжести вниз по склону вычитается трение. Масса сокращается в формуле ускорения, но влияет на обе силы.',
+ 'v = 1 + at; s = t + at²/2|Брусок начинает движение со скоростью 1 м/с вниз. Если он затормозит до нуля, трение покоя удержит его; в модели его предельный коэффициент принят равным μ.'],
+ [['v','v','м/с','Растущий участок означает разгон, убывающий — торможение. На пологом склоне скорость может упасть до нуля.'],['x','s','м','Пройденный путь вдоль поверхности. После остановки он остаётся постоянным.']]
+ ],[
+ ['m₁g и m₂g — силы тяжести левого и правого грузов, направлены вниз.','T — сила натяжения, направленная вверх на каждом грузе. Нить лёгкая, блок идеальный.'],
+ ['a = (m₂ − m₁)g/(m₁ + m₂)|Для правого груза положительное направление вниз. Отрицательный ответ означает, что вниз движется левый груз.',
+ 'T = m₁(g + a) = m₂(g − a)|Натяжение одно и то же по обе стороны блока.','s₂ = at²/2; s₁ = −s₂|Обе координаты отсчитываются вниз от начальных положений. Нерастяжимая нить связывает перемещения.'],
+ [['x','s₂','м','Знак показывает направление перемещения правого груза. При равных массах оба груза остаются в покое.'],['T','T','Н','Постоянное натяжение определяется обеими массами.']]
+ ],[
+ ['v₁ — начальная скорость левой тележки вправо. Правая тележка покоится.','u — общая скорость сцепившейся пары после удара.'],
+ ['pₓ = m₁v₁|До столкновения горизонтальный импульс пары несёт только первая тележка; v₁ = 3 м/с.','u = m₁v₁/(m₁ + m₂)|Внешний горизонтальный импульс равен нулю. При сцеплении тот же импульс распределяется на обе массы.'],
+ [['v','v₁','м/с','Скорость первой тележки скачком переходит к общей скорости. Длительность удара в модели принята равной нулю.']]
+ ],[
+ ['v — скорость шайбы по касательной к дорожке.','mg — сила тяжести вниз. Её работа при спуске увеличивает кинетическую энергию.'],
+ ['Eп = mgh; Eк = mv²/2|Нуль высоты находится внизу петли. Пока трение отсутствует, сумма энергий постоянна.',
+ 'v = √[2g(h₀ − h)]|Шайбу отпускают с высоты h₀ = 2,5R. Масса влияет на энергию, а скорость на заданной высоте от неё не зависит.',
+ 'v²верх = gR|В вершине при выбранной высоте старта сила тяжести одна обеспечивает необходимое центростремительное ускорение.'],
+ [['v','v','м/с','Скорость максимальна в нижней точке, в вершине петли она остаётся положительной.'],['E','Eп','Дж','Потенциальная энергия убывает при спуске и растёт при подъёме.']]
+ ],[
+ ['F₁ — вертикальная нагрузка слева; F₂ — нагрузка справа под углом β к стержню. Их плавно увеличивают в одной пропорции.','d₂ — плечо силы F₂ (перпендикуляр от опоры O к линии её действия).','N — реакция опоры в точке O, уравновешивающая векторную сумму F₁ + F₂.'],
+ ['M = Fr sin β|Момент силы равен произведению силы на расстояние до точки приложения и синусу угла.','d = r sin β|Плечо силы — кратчайшее расстояние от оси до линии действия силы.','M₁ = M₂|Для равновесия сумма моментов относительно опоры равна нулю.','F₂ = F₁d₁/d₂|При изменении угла меняется плечо d₂ и требуемая сила F₂.'],
+ [['M1','|M₁|','Н·м','Момент левой силы.'],['F2','F₂','Н','Сила, необходимая для равновесия.']]
+ ],[
+ ['Fₐ — сила Архимеда вверх.','mg — сила тяжести вниз.','Fс — сопротивление воды, направлено против скорости бруска.'],
+ ['Fₐ = ρgVпогр|Плотность воды 1000 кг/м³. Объём бруска 1 л, его высота 0,10 м. Когда часть бруска выходит из воды, вытесняемый объём уменьшается.',
+ 'maᵧ = Fₐ − mg − bvᵧ|Ось y направлена вверх; y = 0 на поверхности воды. Коэффициент сопротивления b = 4 Н·с/м. Шаг численного расчёта 0,005 с.',
+ 'Vпогр = m/ρ|В установившемся равновесии сила Архимеда равна тяжести. Чем больше масса, тем большая доля бруска под водой.'],
+ [['y','y центра','м','Высота центра бруска относительно поверхности. Затухающие колебания приближаются к уровню равновесия.'],['B','Fₐ','Н','При полном погружении сила постоянна. После всплытия она зависит от погружённой доли объёма.']]
+ ],[
+ ['v — скорость груза по касательной к дуге.','mg — тяжесть; Fτ и F⊥ — её касательная и радиальная составляющие на слайдах.','T — натяжение нити, направленное к подвесу.'],
+ ['θ(t) = α cos(√(g/ℓ) · t)|Угол нити отсчитывается от вертикали. Длина ℓ = 1 м. Для углов до 15° используется приближение малых колебаний.',
+ 'Tпериод = 2π√(ℓ/g)|Время полного колебания определяется длиной нити и ускорением свободного падения.'],
+ [['angle','θ','рад','Угол меняет знак при переходе через вертикаль. Экстремумы соответствуют крайним положениям.']]
+ ],[
+ ['v₁ — скорость первой тележки до удара.','u — общая скорость пары после сцепления. При обратном ходе она направлена влево.','Fупр — сила сжатой пружины влево; её модуль растёт со сжатием.'],
+ ['u₀ = m₁v₁/(m₁ + m₂)|До контакта v₁ = 6 м/с. Мгновенное сцепление сохраняет импульс пары. Сразу после удара пружина ещё свободна.',
+ 'ω = √[k/(m₁ + m₂)]; x = (u₀/ω) sin(ωτ)|Время τ отсчитывается от сцепления. Максимальное сжатие xₘₐₓ = u₀/ω достигается при нулевой скорости.',
+ 'Fупр = −kx; Eупр = kx²/2|После удара энергия движения переходит в энергию пружины, а при обратном ходе возвращается тележкам.'],
+ [['v','v₁','м/с','После скачка скорости при ударе пружина плавно тормозит тележки. Отрицательная скорость означает движение влево.'],['force','Fупр,ₓ','Н','До контакта сила равна нулю. Минимум проекции соответствует максимальному сжатию.']]
+ ]
+];
+guides.push([
+ ['g — ускорение шара, направленное вертикально вниз. При отпускании скорость равна нулю, а ускорение уже действует.'],
+ ['y = h₀ − gt²/2|Шар отпускают из покоя. Нулевая высота — уровень земли, ось y направлена вверх.',
+ 'vᵧ = −gt; T = √(2h₀/g)|Проекция скорости становится всё более отрицательной. Последний кадр показывает состояние непосредственно перед касанием земли.'],
+ [['y','y','м','Высота убывает по параболе: за равные интервалы шар проходит всё больший путь.'],['vy','vᵧ','м/с','Наклон прямой равен −g. Скорость направлена вниз.']]
+]);
+guides.push([
+ ['v — горизонтальная скорость груза.','Fупр — сила, с которой пружина действует на груз в точке крепления; она направлена к равновесию.'],
+ ['x(t) = A cos(ωt); ω = √(k/m)|Груз отпущен из покоя при A = 0,04 м. Жёсткость пружины k = 50 Н/м.',
+ 'Fупр,x = −kx|Смещение x отсчитывается от равновесия вправо. После перехода через центр сила меняет направление.',
+ 'T = 2π√(m/k)|Период возрастает с массой груза.'],
+ [['x','x','м','В крайних положениях скорость равна нулю; при прохождении x = 0 модуль скорости максимален.']]
+]);
+const storyCatalog=[
+ {group:'КИМ-21 · качественные задачи',items:[
+  ['KIM-21-SUB-01','Брусок на наклонной доске','L, h₁→h₂ или α, μ','Покой при tg α ≤ μ и скольжение при tg α > μ.','F_{тр} = mg sin α или F_{тр} = μmg cos α'],
+  ['KIM-21-SUB-02','Шайба на вращающемся диске','R, μ, ω','Сравнение центростремительной силы и предельного трения покоя.','ω_{max} = √(μg/R)'],
+  ['KIM-21-SUB-03','Погружение тела на рычажных весах','V, ρ_{ж}','Силы Архимеда на тело и жидкость образуют пару по третьему закону Ньютона.','ΔP = F_{А} = ρ_{ж}gV'],
+  ['KIM-21-SUB-04','Две шероховатые наклонные плоскости','H, α₁, α₂, μ','При одинаковой высоте сравниваются работа трения и скорости у основания.','|A_{тр}| = μmgH ctg α'],
+  ['KIM-21-SUB-05','Прилипание пластилина к пружинному грузу','m, k, A₁, x','Неупругий удар меняет массу системы, энергию и амплитуду.','T = 2π√(m/k)']
+ ]},
+ {group:'КИМ-22 · расчётные задачи',items:[
+  ['KIM-22-SUB-01','Неупругий удар под углом 90°','m₁, m₂, v₁, v₂','Векторное сложение импульсов двух шаров.','u⃗ = (p⃗₁ + p⃗₂)/(m₁ + m₂)'],
+  ['KIM-22-SUB-02','Капля проходит мимо окна','h, Δt','Сравнение скоростей у верхнего и нижнего краёв окна.','h = (v₂² − v₁²)/(2g)'],
+  ['KIM-22-SUB-03','Пружина в лифте','m, k, a','Ускорение лифта изменяет кажущийся вес и деформацию пружины.','Δx = m(g ± a)/k'],
+  ['KIM-22-SUB-04','Два связанных бруска на столе','m₁, m₂, F','Ускорение системы и натяжение нити.','a = F/(m₁ + m₂)'],
+  ['KIM-22-SUB-05','Человек на лодке','m, M, L','Сохранение координаты центра масс при движении человека по лодке.','S = mL/(m + M)'],
+  ['KIM-22-SUB-06','Торможение шайбы трением','m, E_{k0}, μ, t','Работа трения уменьшает начальную кинетическую энергию.','a = −μg'],
+  ['KIM-22-SUB-07','Шар в воде на пружине','V, ρ_{ш}, k','Равновесие силы Архимеда, тяжести и силы пружины.','F_{А} = mg + F_{упр}'],
+  ['KIM-22-SUB-08','Гармонические колебания груза','m, A, ω','Синхронные графики координаты, скорости, ускорения и силы.','F_{max} = mω²A'],
+  ['KIM-22-SUB-09','Бросок под углом','v₀, α, H','Траектория, время полёта, максимальная высота и дальность.','x = v₀ cos α · t; y = v₀ sin α · t − gt²/2'],
+  ['KIM-22-SUB-10','Стержень на клиновидной опоре','M, L, l₁, m или F','Моменты сил и вес однородного стержня приложен в точке L/2.','ΣM_O = 0']
+ ]},
+ {group:'КИМ-26 · расчётные задачи высокого уровня',items:[
+  ['KIM-26-SUB-01','Брусок на вытягиваемой доске','m₁, m₂, μ, F','Два участка трения и натяжение нити в системе с блоком.','ΣF = ma'],
+  ['KIM-26-SUB-02','Система с подвижным блоком','m₁, m₂, T₁, T₂','Кинематическая связь ускорений и связь натяжений.','a₁ = 2a₂; T₂ = 2T₁'],
+  ['KIM-26-SUB-03','Наклонная плоскость и подвешенный груз','m₁, m₂, α, μ','Определение направления движения, ускорения и натяжения.','a = ΣF/(m₁ + m₂)'],
+  ['KIM-26-SUB-04','Горизонтальный стержень на шарнире','M, L, α, m_{п}','Равновесие момента силы натяжения и веса стержня.','ΣM_O = 0'],
+  ['KIM-26-SUB-05','Лестница у стены','m, L, α, μ','Четыре силы, моменты и минимальный коэффициент трения пола.','μ_{min} = f(α)'],
+  ['KIM-26-SUB-06','Баллистический маятник','m, M, v₀, l','Неупругий удар и условие полного оборота с T ≥ 0.','v_{верх}² ≥ gl'],
+  ['KIM-26-SUB-07','Столкновение двух движущихся шариков','m₁, m₂, H, v₀','Точка встречи, скачок скорости и подъём слипшейся системы.','p_{до} = p_{после}'],
+  ['KIM-26-SUB-08','Шайба на гладкой полусфере','R','Уменьшение реакции и отрыв при N = 0.','h_{отрыва} = 2R/3'],
+  ['KIM-26-SUB-09','Шайба въезжает на подвижную горку','m, M, v₀','Совместное движение и достижение максимальной высоты.','v_{ш} = v_{г} = u'],
+  ['KIM-26-SUB-10','Брусок на подвижной доске','m₁, m₂, μ, F','Переключение между совместным движением и проскальзыванием.','a_{бр} ≤ μg'],
+  ['KIM-26-SUB-11','Центральный упругий удар','m₁, m₂, v₁','Скорости и направления после столкновения в зависимости от масс.','v₁′, v₂′ из законов сохранения p и E_k'],
+  ['KIM-26-SUB-12','Удар бруска о пружину','m₁, m₂, v₀, k','Сжатие, равенство скоростей, разжатие и разлёт.','Δx_{max} = v₀√(m₁m₂/(k(m₁ + m₂)))']
+ ]}
+];
+const kim16Catalog=[
+ {group:'КИМ-01 · Кинематика (прямолинейная и криволинейная)',items:[
+  ['KIM-01-SUB-01','График vₓ(t): проекция и модуль ускорения','v₀ₓ, vₓ(t), Δt','Ускорение равно угловому коэффициенту отрезка прямой на графике vₓ(t): aₓ = (v₂ₓ − v₁ₓ)/(t₂ − t₁).','a_x = (v_{2x} − v_{1x})/(t₂ − t₁)','Потеря знака «−» у проекции ускорения или лишний минус у модуля.'],
+  ['KIM-01-SUB-02','График vₓ(t): путь и перемещение (метод площадей)','S₊, |S₋|, tразв','Путь равен сумме модулей площадей над и под осью времени, а проекция перемещения — их разности.','S = S_{+} + |S_{−}|;   Δx = S_{+} − |S_{−}|','Вычитание нижней площади при поиске пройденного пути.'],
+  ['KIM-01-SUB-03','График x(t): скорость и участок покоя','x₁, x₂, t₁, t₂','Наклон ломаной x(t) даёт проекцию скорости vₓ; горизонтальный участок означает покой (vₓ = 0).','v_x = (x₂ − x₁)/(t₂ − t₁)','Попытка считать площадь под графиком координаты x(t).'],
+  ['KIM-01-SUB-04','График aₓ(t): приращение и конечная скорость','v₀ₓ, aₓ(t), Δt','Площадь под графиком aₓ(t) равна изменению скорости Δvₓ; для конечной скорости нужно прибавить v₀ₓ.','v_x = v_{0x} + Σa_{xi}Δt_i','Забыть прибавить ненулевую начальную скорость v₀ₓ.'],
+  ['KIM-01-SUB-05','Уравнение x(t) = A + Bt + Ct² и разворот','x₀, v₀ₓ, aₓ = 2C','Коэффициент C при t² равен aₓ/2; момент разворота тела находится из условия vₓ(t) = 0.','a_x = 2C;   t_{разв} = −v_{0x}/a_x','Принять коэффициент C за ускорение aₓ (ошибка ровно в 2 раза).'],
+  ['KIM-01-SUB-06','Относительность скоростей под углом 90°','v₁, v₂, α = 90°','Вектор относительной скорости равен разности векторов: при перпендикулярном движении модуль находится по теореме Пифагора.','v⃗_{12} = v⃗₁ − v⃗₂;   v_{12} = √(v₁² + v₂²)','Скалярное сложение или вычитание скоростей вместо векторного.'],
+  ['KIM-01-SUB-08','Вертикальный бросок: подъём, разворот и путь','v₀, g, t > tпод','Если время полёта превышает tпод = v₀/g, путь складывается из подъёма H и участка падения S₂.','t_{под} = v₀/g;   H = v₀²/(2g);   S = H + S₂','Подстановка t > tпод в y(t) даёт перемещение, а не путь.'],
+  ['KIM-01-SUB-10','Горизонтальный бросок с высоты H','H, v₀, g','Движения по осям независимы: время падения зависит только от высоты H и совпадает со свободным падением.','t_{пад} = √(2H/g);   L = v₀√(2H/g)','Ошибочно считать, что время падения зависит от горизонтальной скорости v₀.']
+ ]},
+ {group:'КИМ-02 · Динамика (законы Ньютона и силы)',items:[
+  ['KIM-02-SUB-01','Сложение перпендикулярных сил и 2-й закон Ньютона','m, F₁ ⊥ F₂','Равнодействующая находится векторно по правилу параллелограмма, а ускорение сонаправлено с ней.','F = √(F₁² + F₂²);   a = F/m','Алгебраическое сложение F₁ + F₂ вместо векторного.'],
+  ['KIM-02-SUB-02','Закон всемирного тяготения и высота h','M, m, R₀, h','Сила притяжения обратно пропорциональна квадрату расстояния между центрами тел r = R₀ + h.','F = G·m₁m₂/(R₀ + h)²','Потеря квадрата расстояния или подстановка h вместо R₀ + h.'],
+  ['KIM-02-SUB-04','Закон Гука: удлинение Δl vs полная длина l','k, l₀, l, F','Сила упругости пропорциональна именно деформации Δl = |l − l₀|, а не полной длине пружины l.','F_{упр} = k|l − l₀|','Подстановка полной длины l вместо удлинения Δl.'],
+  ['KIM-02-SUB-05','Трение покоя vs трение скольжения','m, μ, Fвнеш','Пока внешняя сила F ≤ μN, тело покоится и Fтр = F; при F > μN начинается скольжение с Fтр = μN.','F_{тр} = F (F ≤ μN);   F_{тр} = μN (скольжение)','Автоматический расчёт μmg для покоящегося тела.'],
+  ['KIM-02-SUB-06','Брусок на шероховатой наклонной плоскости','m, α, μ','Реакция опоры N = mg cos α, а скатывающая составляющая mg sin α; масса в формуле ускорения сокращается.','N = mg cos α;   a = g(sin α − μ cos α)','Путаница sin α и cos α или подстановка N = mg.'],
+  ['KIM-02-SUB-08','Движение по выпуклому и вогнутому мосту','m, v, R','Центростремительное ускорение направлено к центру кривизны дуги, поэтому вес на выпуклом мосту меньше mg, а на вогнутом больше.','P_{вып} = m(g − v²/R);   P_{вогн} = m(g + v²/R)','Путаница знака «−» (выпуклый) и «+» (вогнутый мост).'],
+  ['KIM-02-SUB-09','Вес тела на напольных весах в лифте','m, a, направление a⃗','Показания весов равны реакции опоры N и зависят от направления ускорения a⃗, а не скорости v⃗.','P = N = m(g ± a)','Ориентация на направление движения вместо направления ускорения.']
+ ]},
+ {group:'КИМ-03 · Импульс, работа и энергия',items:[
+  ['KIM-03-SUB-01','Неупругий удар: импульс и тепловые потери Q','m₁, m₂, v₁','Полный импульс замкнутой системы сохраняется, а часть кинетической энергии переходит во внутреннюю Q.','u = m₁v₁/(m₁ + m₂);   Q = E_{k1} − E_{k2}','Считать, что кинетическая энергия сохраняется при слипании.'],
+  ['KIM-03-SUB-02','Работа постоянной силы под углом α','F, s, α','Работа зависит от угла между силой и перемещением: при 90° равна нулю, при тупом угле отрицательна.','A = Fs cos α','Игнорирование знака cos α (например, для силы трения или торможения).'],
+  ['KIM-03-SUB-03','Сохранение энергии при спуске с гладкой горки','m, H, v','Без трения потенциальная энергия mgh переходит в кинетическую mv²/2 при постоянной сумме E.','mgh + mv²/2 = const;   v = √(2gH)','Считать, что скорость у основания зависит от массы шайбы или формы горки.'],
+  ['KIM-03-SUB-04','Энергия сжатой пружины и разгон шарика','k, Δx, m','Энергия упругой деформации сжатой пружины целиком превращается в кинетическую энергию шарика.','kΔx²/2 = mv²/2;   v = Δx√(k/m)','Подставлять линейную силу kx вместо энергии kx²/2.']
+ ]},
+ {group:'КИМ-04 · Статика, гидростатика и волны',items:[
+  ['KIM-04-SUB-01','Правило моментов для однородного рычага','F₁, l₁, F₂, l₂','Рычаг в равновесии, когда сумма моментов по часовой стрелке равна сумме моментов против часовой.','F₁l₁ = F₂l₂','Забывать приложить собственный вес однородного стержня Mg в его середине L/2.'],
+  ['KIM-04-SUB-02','Подвижный блок: выигрыш в силе и проигрыш в пути','m, F, h','Идеальный подвижный блок уменьшает силу в 2 раза, но вытянуть нить нужно на вдвое большее расстояние.','F = mg/2;   s = 2h','Забывать про проигрыш в расстоянии в 2 раза (или вес самого блока).'],
+  ['KIM-04-SUB-03','Сила Архимеда и три режима плавания','ρт, ρж, V','Соотношение плотностей тела и жидкости определяет, всплывёт ли тело, повиснет в толще или утонет.','F_{А} = ρ_{ж}gV_{погр};   V_{погр}/V = ρ_т/ρ_{ж}','Использовать формулу FА = mg для утонувшего тела (для него FА < mg).'],
+  ['KIM-04-SUB-04','Бегущая механическая волна','λ, T, ν, v','Волна переносит энергию со скоростью v = λ/T = λν, при этом частицы среды колеблются на месте.','v = λ/T = λν','Считать, что частицы среды перемещаются вдоль волны вместе с гребнем.']
+ ]},
+ {group:'КИМ-05 · Комплексный анализ процессов (2 балла)',items:[
+  ['KIM-05-SUB-01','Парабола и прямая на графике x(t)','x₁(t), x₂(t)','Точка пересечения графиков x(t) — встреча тел; направление ветвей параболы задаёт знак ускорения aₓ.','x₁(t_{встр}) = x₂(t_{встр});   ветви вниз ⇒ a_x < 0','Путать точку пересечения x(t) с моментом равенства скоростей.'],
+  ['KIM-05-SUB-02','Падение в воздухе с сопротивлением','m, g, Fсопр(v)','С ростом скорости сила сопротивления возрастает; когда Fсопр = mg, ускорение обнуляется и v = const.','ma = mg − F_{сопр};   v = const ⇒ F_{сопр} = mg','Считать падение свободным с постоянным a = g вопреки графику/таблице.'],
+  ['KIM-05-SUB-06','Плавание цилиндра в мензурке','H, hпогр, ρж','Средняя плотность плавающего цилиндра определяется погружённой долей высоты, как и давление на дно цилиндра.','ρ_т = ρ_{ж}(h_{погр}/H);   p = ρ_{ж}gh_{погр}','Подставлять надводную высоту hнад вместо глубины погружения hпогр.'],
+  ['KIM-05-SUB-07','Фазы гармонических колебаний маятника','A, ω, T','В крайних точках (|x| = A) скорость равна 0, а |a| и Eп максимальны; в центре (x = 0) максимальны |v| и Eк.','v_{max} = ωA;   a_{max} = ω²A','Принимать время между крайними точками (T/2) за полный период T.'],
+  ['KIM-05-SUB-08','Вынужденные колебания и резонанс','νвын, ν₀, A(ν)','Тело всегда колеблется на частоте внешней силы νвын; резкий пик амплитуды наступает при совпадении νвын = ν₀.','ν_{рез} = ν₀ = 1/(2π)√(k/m)','Считать, что при вынужденных колебаниях тело колеблется на собственной частоте ν₀.']
+ ]},
+ {group:'КИМ-06 · Изменение величин и соответствие (2 балла)',items:[
+  ['KIM-06-SUB-01','Переход спутника на орбиту меньшего радиуса','R ↓, M, G','При уменьшении радиуса орбиты сила притяжения и скорость спутника растут, а период обращения уменьшается.','v = √(GM/R) ↑;   T = 2π√(R³/(GM)) ↓','Ошибочно считать, что на более низкой орбите спутник летит медленнее.'],
+  ['KIM-06-SUB-02','Бросок под углом: соответствие графиков vₓ(t) и Eк(t)','v₀, α, tпол','Горизонтальная скорость постоянна, а парабола кинетической энергии в вершине не касается оси t (Eк,min > 0).','v_x = v₀ cos α = const;   E_{k,min} = mv_{0x}²/2 > 0','Путать график Eк(t) при угловом броске с вертикальным, где Eк в вершине равна 0.'],
+  ['KIM-06-SUB-03','Наклонная плоскость при увеличении угла α ↑','α ↑, μ = const','С ростом угла α прижимная сила N = mg cos α и трение Fтр = μN уменьшаются, а ускорение a возрастает.','F_{тр} = μmg cos α ↓;   a = g(sin α − μ cos α) ↑','Считать, что при росте угла наклона сила трения скольжения увеличивается.'],
+  ['KIM-06-SUB-04','Плавающий шар: переход из керосина в воду','ρж ↑, m = const','Так как шар продолжает плавать, сила Архимеда остаётся равной mg, а глубина погружения уменьшается.','F_{А} = mg = const;   V_{погр} = m/ρ_{ж} ↓','Считать, что в более плотной жидкости сила Архимеда на плавающее тело вырастает.'],
+  ['KIM-06-SUB-06','Маятник из x = +A: соответствие vₓ(t) и Eп(t)','A, T, t = 0','При старте из x = +A скорость сразу отрицательна (−sin ωt), а потенциальная энергия неотрицательна с удвоенной частотой (cos² ωt).','v_x(t) = −ωA sin(ωt);   E_p(t) = (kA²/2) cos²(ωt)','Путать период энергии T/2 с периодом колебаний координаты T.']
+ ]}
+];
+function activeCatalog(){return chapter===KIM16_CHAPTER?kim16Catalog:storyCatalog;}
+function allStories(){
+ return activeCatalog().flatMap(group=>group.items.map(item=>({group:group.group,item})));
+}
+
+let storyAnimationIndex=-1;
+let storyAnimationFrame=0;
+let storyAnimationRaf=null;
+let storyAnimationPrevious=null;
+const storyAnimationLast=240;
+
+function storySvg(id,p){
+ const floorY=204;
+ switch(id){
+  case 'KIM-21-SUB-01': {
+   // Inclined board smoothly raises from 10° to 36°; threshold at 22° (p=0.46)
+   const deg=10+26*p,rad=deg*pi/180,c=Math.cos(rad),s=Math.sin(rad);
+   const ox=130,oy=204,L=350,tx=ox+L*c,ty=oy-L*s;
+   const slip=p>.46,u=slip?Math.min(1,(p-.46)/.54):0;
+   const dist=245-175*u*u;
+   const bx=ox+dist*c-14*s,by=oy-dist*s-14*c;
+   const fLen=slip?38*c:Math.max(26,52*s);
+   return floor(oy)+line(ox,oy,tx,ty,ink,5)+circle(ox,oy,4,ink)
+    +'<g transform="translate('+bx+' '+by+') rotate('+(-deg)+')">'+box(-22,-14,44,28)+'</g>'
+    +arrow(bx,by,0,46,'mg',red,bx+8,by+46)
+    +arrow(bx,by,-40*s,-40*c,'N',blue,bx-40*s-18,by-40*c-4)
+    +arrow(bx,by,fLen*c,-fLen*s,'Fтр',ink,bx+fLen*c+6,by-fLen*s-6)
+    +label(85,36,'α = '+Math.round(deg)+'° · '+(slip?'скольжение (tg α > μ)':'покой (tg α ≤ μ)'),slip?red:green,14);
+  }
+  case 'KIM-21-SUB-02': {
+   // Rotating disk: angular speed increases, puck slips outward at p > 0.72
+   const cx=320,cy=124,Rdisk=84,slip=p>.72;
+   const angle=2*pi*(p*1.1+p*p*.6);
+   const r=slip?54+(p-.72)*125:54;
+   const x=cx+r*Math.cos(angle),y=cy+r*Math.sin(angle);
+   const tx=-Math.sin(angle),ty=Math.cos(angle),rx=-Math.cos(angle),ry=-Math.sin(angle);
+   return circle(cx,cy,Rdisk,'#d7e5d8',dim)+circle(cx,cy,4,ink)
+    +line(cx,cy,x,y,dim,1.2,'4 4')+circle(x,y,9,sand)
+    +vec(x,y,34*tx,34*ty,'v',green)
+    +vec(x,y,28*rx,28*ry,'Fтр',red)
+    +label(182,236,slip?'ω > ωmax · соскальзывание!':'ω ≤ √(μg/R) · трение удерживает шайбу',slip?red:green,14);
+  }
+  case 'KIM-21-SUB-03': {
+   // Roberval-style pan scales (pans ABOVE beam): thread descends from left lab stand cleanly into beaker without crossing beam!
+   const sub=Math.max(0,Math.min(1,(p-.15)/.55));
+   const tilt=sub*11;
+   const pivX=330,pivY=174,lx=215,rx=445;
+   const ly=pivY+tilt,ry=pivY-tilt;
+   const panL=ly-24,panR=ry-24;
+   const beakerTop=panL-56,waterTop=panL-38-sub*5,beakerBot=panL-2;
+   const bodyY=48+sub*(beakerBot-18-48);
+   const immersed=Math.max(0,Math.min(1,(bodyY+10-waterTop)/20));
+   return floor(218)
+    +path('M'+pivX+' '+pivY+'L'+(pivX-22)+' 218H'+(pivX+22)+'Z','#becfc2',ink,2)
+    +line(lx,ly,rx,ry,ink,5)+circle(pivX,pivY,5,ink)
+    +line(lx,ly,lx,panL,ink,3)+line(lx-44,panL,lx+44,panL,ink,3.5)
+    +line(rx,ry,rx,panR,ink,3)+line(rx-44,panR,rx+44,panR,ink,3.5)
+    +box(rx-22,panR-34,44,32,'#9fc9b7')
+    +path('M'+(lx-32)+' '+waterTop+'H'+(lx+32)+'V'+beakerBot+'H'+(lx-32)+'Z','#b7d9d4','#77aba2',1)
+    +path('M'+(lx-32)+' '+beakerTop+'V'+beakerBot+'H'+(lx+32)+'V'+beakerTop,'none',ink,2.5)
+    +line(118,218,118,22,ink,4)+line(116,22,lx+8,22,ink,3.5)
+    +line(lx,22,lx,bodyY-10,ink,1.8)+circle(lx,bodyY,10,sand)
+    +(immersed>.1?arrow(lx-14,bodyY,0,-34*immersed,'FА',blue,lx-44,bodyY-34*immersed)+arrow(lx+36,panL-8,0,34*immersed,'ΔP',red,lx+44,panL+24):'')
+    +label(148,244,immersed>.1?'Тело в воде: левая чаша перевешивает (+ΔP = FА)':'Весы в равновесии до погружения тела',green,13);
+  }
+  case 'KIM-21-SUB-04': {
+   // Two rough inclined planes of equal height H = 100
+   const baseY=196,topY=96;
+   const x1a=74,x1b=234,x2a=326,x2b=566;
+   const a1=Math.atan2(baseY-topY,x1b-x1a),a2=Math.atan2(baseY-topY,x2b-x2a);
+   const s1=Math.min(1,p*p*1.6),s2=Math.min(1,p*p*1.0);
+   const bx1=x1a+(x1b-x1a-20)*s1+10*Math.sin(a1),by1=topY+(baseY-topY-12)*s1-12*Math.cos(a1);
+   const bx2=x2a+(x2b-x2a-20)*s2+10*Math.sin(a2),by2=topY+(baseY-topY-12)*s2-12*Math.cos(a2);
+   return floor(baseY)+line(60,topY,580,topY,dim,1.2,'5 4')+label(64,topY-8,'H',dim,13)
+    +path('M'+x1a+' '+topY+'L'+x1b+' '+baseY+'H'+x1a+'Z','#d4e0d4',ink,2)
+    +path('M'+x2a+' '+topY+'L'+x2b+' '+baseY+'H'+x2a+'Z','#d4e0d4',ink,2)
+    +'<g transform="translate('+bx1+' '+by1+') rotate('+(a1*180/pi)+')">'+box(-16,-11,32,22)+'</g>'
+    +'<g transform="translate('+bx2+' '+by2+') rotate('+(a2*180/pi)+')">'+box(-16,-11,32,22,'#9fc9b7')+'</g>'
+    +label(64,224,'α₁ больше → |Aтр| меньше, v₁ > v₂',green,13)
+    +label(355,224,'α₂ меньше → |Aтр| больше',red,13);
+  }
+  case 'KIM-21-SUB-05': {
+   // Block oscillating on horizontal spring; clay drops vertically at p=0.35 and sticks cleanly at top edge
+   const eqX=340,hitP=.35,wallX=110,yBox=160,rClay=9;
+   const before=p<hitP;
+   const x=before?eqX+85*Math.cos(p/hitP*pi/2):eqX-65*Math.sin((p-hitP)/(1-hitP)*2*pi);
+   const clayX=before?eqX:x,clayY=before?42+(yBox-rClay-42)*(p/hitP)**2:yBox-rClay;
+   return floor(floorY)+line(wallX,115,wallX,floorY,ink,5)+line(eqX,105,eqX,floorY+6,dim,1.2,'4 4')
+    +coil(wallX,x-26,yBox+20)+box(x-26,yBox,52,42,'#9fc9b7')
+    +circle(clayX,clayY,rClay,sand)
+    +(before?vec(clayX,clayY,0,26,'mп',red):'')
+    +label(175,236,before?'Пластилин падает на груз в равновесии':'После слипания: масса выросла, T увеличился',green,13);
+  }
+  case 'KIM-22-SUB-01': {
+   // Inelastic 90° collision at (320, 148) at p=0.5
+   const cx=320,cy=148,hit=p>=.5;
+   if(!hit){
+    const f=p/.5;
+    const x1=155+(cx-155-12)*f,y1=cy;
+    const x2=cx,y2=228-(228-cy-12)*f;
+    return line(130,cy,490,cy,dim,1,'4 4')+line(cx,48,cx,238,dim,1,'4 4')
+     +circle(x1,y1,12,sand)+circle(x2,y2,12,'#9fc9b7')
+     +vec(x1,y1,46,0,'p₁',red)+vec(x2,y2,0,-38,'p₂',blue)
+     +label(185,34,'Движение под углом 90° до удара',green,14);
+   }
+   const f=(p-.5)/.5;
+   const x=cx+92*f,y=cy-68*f;
+   return line(130,cy,490,cy,dim,1,'4 4')+line(cx,48,cx,238,dim,1,'4 4')
+    +line(cx,cy,cx+120,cy-88,green,1.5,'5 4')
+    +circle(x,y,15,'#c7a87c')+arrow(x,y,46,-34,'p = p₁ + p₂',green,x+48,y-24)
+    +label(145,34,'После слипания: векторная сумма импульсов',green,14);
+  }
+  case 'KIM-22-SUB-02': {
+   // Water drop accelerating past window of height h
+   const topW=74,botW=164;
+   const y=26+16*p+150*p*p;
+   const vy=16+300*p;
+   return box(210,30,220,184,'#eef2ea')
+    +box(255,topW,130,botW-topW,'#d7e9f0')
+    +line(320,topW,320,botW,ink,1.2)+line(255,119,385,119,ink,1.2)
+    +line(402,topW,402,botW,green,2)+label(412,124,'h',green,15)
+    +circle(288,y,7,blue)+vec(288,y,0,Math.min(42,10+vy*.12),'v',red)
+    +label(235,240,'v₂² − v₁² = 2gh',green,14);
+  }
+  case 'KIM-22-SUB-03': {
+   // Vertical spring inside accelerating elevator cabin
+   const acc=Math.sin(p*2*pi); // oscillates between upward (+a) and downward (-a)
+   const cabY=42-16*Math.cos(p*2*pi);
+   const stretch=56+20*acc;
+   const bx=320,by=cabY+stretch;
+   return box(220,cabY,200,148,'#f3f5ed')
+    +line(320,10,320,cabY,ink,3)+vcoil(320,cabY,by)
+    +box(bx-24,by,48,32)+vec(bx+32,by+16,0,36,'mg',red)+vec(bx-32,by+16,0,-(36+18*acc),'Fупр',blue)
+    +(Math.abs(acc)>.12?vec(455,cabY+74,0,-32*acc,'a',green):'')
+    +label(185,238,acc>.1?'Ускорение вверх: Δx = m(g + a)/k':acc<-.1?'Ускорение вниз: Δx = m(g − a)/k':'Движение без ускорения: Δx = mg/k',green,13);
+  }
+  case 'KIM-22-SUB-04': {
+   // Two blocks connected by taut horizontal string pulled by F on the right
+   const x1=120+210*p*p,x2=x1+105;
+   const by=floorY-34;
+   return floor(floorY)+box(x1,by,54,34)+box(x2,by,54,34,'#9fc9b7')
+    +line(x1+54,by+17,x2,by+17,ink,2.2)
+    +vec(x2+54,by+17,64,0,'F',red)
+    +vec(x1+54,by+8,32,0,'T',blue)+vec(x2,by+26,-32,0,'T',blue)
+    +label(x1+16,by+22,'m₁',ink,13)+label(x2+16,by+22,'m₂',ink,13)
+    +label(220,235,'a = F/(m₁ + m₂)',green,14);
+  }
+  case 'KIM-22-SUB-05': {
+   // Person walks right across boat; boat recoils left; center of mass stays fixed!
+   const boatW=210,boatX=230-60*p;
+   const personX=boatX+26+158*p;
+   const comX=230+boatW/2+(230+26-(230+boatW/2))*0.38; // fixed COM vertical line
+   const waterY=192;
+   return path('M80 '+waterY+'H560V226H80Z','#c6e2de','none')
+    +line(80,waterY,560,waterY,blue,2)
+    +line(comX,72,comX,214,green,1.5,'5 4')+label(comX-18,64,'xцм = const',green,12)
+    +box(boatX,waterY-22,boatW,28,'#9fc9b7')
+    +circle(personX,waterY-34,10,sand)
+    +vec(personX,waterY-46,42,0,'vч',red)+vec(boatX+boatW/2,waterY-6,-34,0,'vлодки',blue)
+    +label(182,244,'Смещение лодки: S = mL/(m + M)',green,13);
+  }
+  case 'KIM-22-SUB-06': {
+   // Puck decelerating to a stop on rough floor; friction is CONSTANT while moving!
+   const moving=p<.96;
+   const x=120+350*(1-(1-p)**2),vLen=82*(1-p);
+   return floor(floorY)+box(x-20,floorY-18,40,18,sand)
+    +(moving?vec(x+20,floorY-12,vLen,0,'v',blue)+vec(x-20,floorY-9,-46,0,'Fтр',red):'')
+    +label(185,236,moving?'Fтр = μmg = const, скорость убывает':'Шайба остановилась: Ek → 0',green,13);
+  }
+  case 'KIM-22-SUB-07': {
+   // Submerged buoyant ball held by vertical spring attached to bottom of water tank
+   const yEq=118,y=yEq+24*Math.exp(-3.5*p)*Math.cos(4*pi*p);
+   return path('M170 68H470V212H170Z','#c2e0db','none')
+    +path('M170 46V212H470V46','none',ink,3)+line(170,68,470,68,blue,1.5)
+    +vcoil(320,y+16,212)+circle(320,y,16,sand)
+    +vec(308,y,0,-56,'FА',blue)+vec(332,y,0,30,'mg',red)+vec(348,y+14,0,26,'Fупр',green)
+    +label(215,238,'Равновесие: FА = mg + Fупр',green,14);
+  }
+  case 'KIM-22-SUB-08': {
+   // Horizontal spring-mass harmonic oscillator with v and F arrows
+   const eqX=340,A=92,phase=2*pi*p;
+   const x=eqX+A*Math.cos(phase),v=-Math.sin(phase),f=-Math.cos(phase);
+   return floor(floorY)+line(115,120,115,floorY,ink,5)+line(eqX,100,eqX,floorY+8,dim,1.2,'4 4')
+    +label(eqX-18,92,'x = 0',dim,12)+coil(115,x-24,floorY-22)+box(x-24,floorY-44,48,44)
+    +vec(x,floorY-54,68*v,0,'v',blue)+vec(x-24,floorY-22,56*f,0,'Fупр',red)
+    +label(195,238,'x, v, a, F — гармонические колебания',green,13);
+  }
+  case 'KIM-22-SUB-09': {
+   // Projectile motion: ball follows exact quadratic Bézier trajectory!
+   const x0=100,x1=520,baseY=196,H=124;
+   const x=x0+(x1-x0)*p,y=baseY-4*H*p*(1-p);
+   const vx=38,vy=-(1-2*p)*58;
+   return floor(baseY+8)+path('M'+x0+' '+baseY+' Q'+((x0+x1)/2)+' '+(baseY-2*H)+' '+x1+' '+baseY,'none',dim,2)
+    +line((x0+x1)/2,baseY-H,(x0+x1)/2,baseY,dim,1,'4 4')+label((x0+x1)/2+6,baseY-H/2,'H',dim,13)
+    +circle(x,y,9,sand)+vec(x,y,vx,vy,'v',green)+vec(x,y,vx,0,'vₓ',red)+vec(x,y,0,34,'g',blue)
+    +label(240,238,'Дальность L и высота H',green,13);
+  }
+  case 'KIM-22-SUB-10': {
+   // Uniform rod on wedge fulcrum O: Mg is at midX=310 (left of O), load m moves on RIGHT of O to balance!
+   const pivX=350,rodY=140,leftX=130,rightX=490,midX=(leftX+rightX)/2;
+   const loadX=374+92*p;
+   const balanced=Math.abs(loadX-430)<12;
+   return floor(206)+path('M'+pivX+' '+(rodY+3)+'l-22 60h44Z','#becfc2',ink,2)+label(pivX+26,184,'O',ink,14)
+    +line(leftX,rodY,rightX,rodY,ink,6)+circle(midX,rodY,3.5,red)
+    +box(loadX-18,rodY-31,36,28)
+    +arrow(midX,rodY,0,48,'Mg',red,midX-30,rodY+50)
+    +arrow(loadX,rodY-3,0,38,'mg',red,loadX+8,rodY+38)
+    +arrow(pivX,rodY,0,-58,'N',blue,pivX+8,rodY-54)
+    +label(165,236,balanced?'ΣM<tspan dy="3" font-size="10">O</tspan><tspan dy="-3"> = 0 · равновесие на опоре</tspan>':'Вес стержня Mg приложен в центре L/2',green,13);
+  }
+  case 'KIM-26-SUB-01': {
+   // Block m1 strictly ON TOP of plank m2; fixed pulley on left wall enforces exact Δx1 = -Δx2!
+   const wallX=90,py=floorY-24,by=py-28;
+   const shift=66*p;
+   const plankX=200+shift,plankW=235,blockX=358-shift,blockW=56;
+   const pulX=wallX+26,pulY=179,pr=13;
+   return floor(floorY)+line(wallX,95,wallX,floorY,ink,5)
+    +circle(pulX,pulY,pr,'#c7d7ca',ink)+circle(pulX,pulY,3,ink)+line(wallX,pulY,pulX,pulY,ink,3)
+    +box(plankX,py,plankW,24,'#9fc9b7')+box(blockX,by,blockW,28)
+    +label(blockX+18,by+19,'m₁',ink,12)+label(plankX+plankW-32,py+17,'m₂',ink,12)
+    +line(pulX,pulY-pr,blockX,pulY-pr,ink,2)+line(pulX,pulY+pr,plankX,pulY+pr,ink,2)
+    +arrow(plankX+plankW,py+12,48,0,'F',red,plankX+plankW+52,py+16)
+    +arrow(blockX,by+5,-36,0,'T',blue,blockX-42,by-4)
+    +arrow(blockX+blockW,by+24,34,0,'Fтр₁',green,blockX+blockW+38,by+22)
+    +arrow(plankX+85,floorY,-38,0,'Fтр₂',ink,plankX+14,floorY+16)
+    +label(155,244,'Два участка трения и натяжение нити T (Δx₁ = −Δx₂)',green,13);
+  }
+  case 'KIM-26-SUB-02': {
+   // Fixed pulley + movable pulley: exact 2:1 displacement (Δy1 = 2Δy2)
+   const ceilY=28,fx=210,mx=400,r=24;
+   const dy2=36*p,dy1=2*dy2;
+   const my=118-dy2,y1=82+dy1,y2=my+r+20;
+   return line(130,ceilY,490,ceilY,ink,5)
+    +line(fx,ceilY,fx,68,ink,3)+circle(fx,68,r,'#c7d7ca',ink)+circle(fx,68,3,ink)
+    +circle(mx,my,r,'#c7d7ca',ink)+circle(mx,my,3,ink)
+    +line(fx-r,68,fx-r,y1,ink,2)+line(fx+r,68,mx-r,my,ink,2)+line(mx+r,my,mx+r,ceilY,ink,2)
+    +box(fx-r-18,y1,36,28)+label(fx-r-11,y1+19,'m₁',ink,13)
+    +line(mx,my,mx,y2,ink,2.5)+box(mx-22,y2,44,30,'#9fc9b7')+label(mx-10,y2+20,'m₂',ink,13)
+    +vec(fx-r-24,y1+10,0,-26,'T₁',blue)+vec(mx+32,my+16,0,-34,'T₂',red)
+    +label(215,240,'a₁ = 2a₂;   T₂ = 2T₁',green,14);
+  }
+  case 'KIM-26-SUB-03': {
+   // Inclined plane with pulley at top vertex; block m1 slides along slope, m2 moves vertically by same s
+   const xA=120,yA=198,xB=360,yB=78;
+   const dx=xB-xA,dy=yB-yA,L=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+   const c=dx/L,s=dy/L;
+   const dist=95+74*p;
+   const bx=xA+dist*c+14*s,by=yA+dist*s-14*c;
+   const m2y=95+(dist-95);
+   return floor(yA)+path('M'+xA+' '+yA+'L'+xB+' '+yB+'V'+yA+'Z','#d4e0d4',ink,2)
+    +circle(xB+8,yB-8,14,'#c7d7ca',ink)+circle(xB+8,yB-8,3,ink)
+    +line(bx+18*c,by+18*s,xB+2,yB-20,ink,2)+line(xB+22,yB-8,xB+22,m2y,ink,2)
+    +'<g transform="translate('+bx+' '+by+') rotate('+(ang*180/pi)+')">'+box(-20,-13,40,26)+'</g>'
+    +box(xB+4,m2y,36,28,'#9fc9b7')+label(xB+12,m2y+19,'m₂',ink,13)
+    +vec(bx,by,34*c,34*s,'T',blue)+vec(bx,by,-28*c,-28*s,'Fтр',red)
+    +arrow(xB+22,m2y+28,0,28,'m₂g',red,xB+30,m2y+54)
+    +label(165,236,'Связанное движение: s₁ = s₂, a₁ = a₂',green,13);
+  }
+  case 'KIM-26-SUB-04': {
+   // Horizontal rod hinged at wall O(150, 162), supported by angled cable; load mп stays strictly clear of cable!
+   const wx=150,oy=162,rodL=290,endX=wx+rodL,topY=36;
+   const loadX=190+145*p; // 190..335 -> top-right corner at 351 is well below cable!
+   const midX=wx+rodL/2; // 295
+   const cx=wx-endX,cy=topY-oy,cL=Math.hypot(cx,cy),ux=cx/cL,uy=cy/cL;
+   const Tlen=48+38*p;
+   const arcR=44,arcX=endX+arcR*ux,arcY=oy+arcR*uy;
+   return line(wx,24,wx,215,ink,5)+line(wx,oy,endX,oy,ink,6)+circle(wx,oy,6,ink)+label(wx-24,oy+5,'O',ink,14)
+    +line(wx,topY,endX,oy,ink,2.2)+circle(wx,topY,4,ink)
+    +path('M'+(endX-arcR)+' '+oy+' A'+arcR+' '+arcR+' 0 0 1 '+arcX+' '+arcY,'none',dim,1.4)
+    +label(endX-arcR-14,oy-6,'α',dim,13)
+    +box(loadX-16,oy-28,32,25)
+    +arrow(midX,oy,0,50,'Mg',red,midX-30,oy+50)
+    +arrow(loadX,oy-3,0,34,'m<tspan dy="3" font-size="10">п</tspan><tspan dy="-3">g</tspan>',red,loadX+8,oy+34)
+    +arrow(endX,oy,Tlen*ux,Tlen*uy,'T',blue,endX+Tlen*ux+6,oy+Tlen*uy-8)
+    +label(165,238,'ΣM<tspan dy="3" font-size="10">O</tspan><tspan dy="-3"> = 0 · натяжение T растёт при сдвиге груза</tspan>',green,13);
+  }
+  case 'KIM-26-SUB-05': {
+   // Ladder leaning against right wall; angle varies gently; all 4 forces clearly shown!
+   const wallX=460,baseY=202,L=175;
+   const deg=58-22*p,rad=deg*pi/180;
+   const footX=wallX-L*Math.cos(rad),topY=baseY-L*Math.sin(rad);
+   const midX=(footX+wallX)/2,midY=(baseY+topY)/2;
+   const fLen=22+26*p;
+   return floor(baseY)+line(wallX,34,wallX,baseY,ink,5)
+    +line(footX,baseY,wallX,topY,ink,5)
+    +vec(midX,midY,0,48,'mg',red)
+    +vec(footX,baseY,0,-48,'N₁',blue)
+    +vec(footX,baseY,fLen,0,'Fтр',green)
+    +vec(wallX,topY,-fLen,0,'N₂',blue)
+    +label(footX+26,baseY-8,'α = '+Math.round(deg)+'°',dim,13)
+    +label(165,238,'Четыре силы: при меньшем α требуется больше μ',green,13);
+  }
+  case 'KIM-26-SUB-06': {
+   // Ballistic pendulum: bullet hits bob at bottom, then combined bob makes full circular loop!
+   const cx=320,cy=114,R=68,hitP=.24;
+   if(p<hitP){
+    const f=p/hitP,bx=155+(cx-12-155)*f,by=cy+R;
+    return circle(cx,cy,R,'none',dim)+line(cx,cy,cx,by,ink,2)+circle(cx,cy,4,ink)
+     +circle(cx,by,12,'#9fc9b7')+circle(bx,by,5,red)+vec(bx,by,38,0,'v₀',red)
+     +label(175,238,'Пуля попадает в маятник (неупругий удар)',green,13);
+   }
+   const f=(p-hitP)/(1-hitP),ang=f*2*pi; // 0 at bottom, pi at top
+   const x=cx+R*Math.sin(ang),y=cy+R*Math.cos(ang);
+   const speed=Math.sqrt(1.1+2*(1+Math.cos(ang))); // faster at bottom, positive at top
+   const tx=Math.cos(ang),ty=-Math.sin(ang);
+   const rx=-Math.sin(ang),ry=-Math.cos(ang);
+   const Tlen=Math.max(12,18*speed-14);
+   return circle(cx,cy,R,'none',dim)+line(cx,cy,x,y,ink,2)+circle(cx,cy,4,ink)
+    +circle(x,y,13,'#c7a87c')
+    +vec(x,y,18*speed*tx,18*speed*ty,'v',green)
+    +vec(x,y,Tlen*rx,Tlen*ry,'T',blue)
+    +label(190,238,'Полный оборот при условии vверх² ≥ gl (T ≥ 0)',green,13);
+  }
+  case 'KIM-26-SUB-07': {
+   // Two balls on SAME vertical line x=320: ball 1 falls down, ball 2 rises up, collide & merge at p=0.48!
+   const cx=320,hitP=.48;
+   if(p<hitP){
+    const f=p/hitP;
+    const y1=42+88*f*f,y2=202-112*f+40*f*f; // meet at y=130 at f=1
+    return floor(216)+line(cx,36,cx,216,dim,1,'4 4')
+     +circle(cx,y1,10,sand)+vec(cx+14,y1,0,12+28*f,'v₁',red)
+     +circle(cx,y2,11,'#9fc9b7')+vec(cx-14,y2,0,-(44-24*f),'v₂',blue)
+     +label(185,242,'Встречное движение по одной вертикали',green,13);
+   }
+   const f=(p-hitP)/(1-hitP);
+   // Combined ball rises slightly then falls under gravity
+   const y=130-62*f+88*f*f,vy=-62+176*f;
+   return floor(216)+line(cx,36,cx,216,dim,1,'4 4')
+    +circle(cx,Math.min(202,y),14,'#c7a87c')
+    +(Math.abs(vy)>5?vec(cx+18,Math.min(202,y),0,vy*.45,'u',green):'')
+    +label(175,242,'После слипания: pдо = pпосле, общая траектория',green,13);
+  }
+  case 'KIM-26-SUB-08': {
+   // Puck sliding on smooth hemisphere of radius R=105; detaches at cos(α)=2/3 (α≈0.841 rad) at p=0.55!
+   const cx=275,baseY=202,R=105,detP=.55,detA=Math.acos(2/3);
+   const hLineY=baseY-R*2/3;
+   const hemi=path('M'+(cx-R)+' '+baseY+' A'+R+' '+R+' 0 0 1 '+(cx+R)+' '+baseY+' Z','#d7e5d8',ink,2.5);
+   if(p<=detP){
+    const a=.08+(detA-.08)*(p/detP);
+    const x=cx+R*Math.sin(a),y=baseY-R*Math.cos(a);
+    const Nfrac=Math.max(0,(3*Math.cos(a)-2));
+    const vLen=16+42*Math.sin(a/2);
+    return floor(baseY)+hemi+line(cx-R-15,hLineY,cx+R+65,hLineY,dim,1.2,'5 4')+label(cx+R+14,hLineY-5,'h = 2R/3',dim,12)
+     +circle(x,y,9,sand)+vec(x,y,vLen*Math.cos(a),vLen*Math.sin(a),'v',green)
+     +(Nfrac>.06?vec(x,y,42*Nfrac*Math.sin(a),-42*Nfrac*Math.cos(a),'N',blue):'')
+     +label(175,238,'Соскальзывание: N уменьшается к точке отрыва',green,13);
+   }
+   const f=(p-detP)/(1-detP);
+   const x0=cx+R*Math.sin(detA),y0=baseY-R*Math.cos(detA);
+   const vx=95*Math.cos(detA),vy=95*Math.sin(detA);
+   const rawY=y0+vy*f+95*f*f,landed=rawY>=baseY-9;
+   const x=x0+vx*f,y=Math.min(baseY-9,rawY);
+   return floor(baseY)+hemi+line(cx-R-15,hLineY,cx+R+65,hLineY,dim,1.2,'5 4')+label(cx+R+14,hLineY-5,'h = 2R/3',dim,12)
+    +circle(x,y,9,sand)+(!landed?vec(x,y,26*Math.cos(detA),26*Math.sin(detA)+18*f,'v',green):'')
+    +label(175,238,'Отрыв при N = 0 (hотрыва = 2R/3) · свободный полёт',red,13);
+  }
+  case 'KIM-26-SUB-09': {
+   // Puck enters smooth movable wedge: EXACT quadratic Bézier contact + true lab-frame velocity vector (never pierces wedge!)
+   const baseY=202,hitP=.24,r=9;
+   const fW=p<hitP?0:(p-hitP)/(1-hitP);
+   const wedgeX=240+115*Math.pow(fW,1.5);
+   const wedgePath='M'+wedgeX+' '+baseY+' Q'+(wedgeX+80)+' '+baseY+' '+(wedgeX+140)+' '+(baseY-98)+' V'+baseY+' Z';
+   let px,py,vpx,vpy,vw=0,atPeak=false;
+   if(p<hitP){
+    const f=p/hitP;
+    px=100+(wedgeX-100)*f;py=baseY-r;vpx=52;vpy=0;
+   }else{
+    const phase=fW/.58*pi/2;
+    const s=Math.max(0,.84*Math.sin(phase));
+    const bx=wedgeX+160*s-20*s*s,by=baseY-98*s*s;
+    const tx=160-40*s,ty=-196*s,tLen=Math.hypot(tx,ty);
+    const utx=tx/tLen,uty=ty/tLen;
+    const unx=uty,uny=-utx;
+    px=bx+r*unx;py=by+r*uny;
+    vw=30*Math.pow(fW,.55);
+    const vRel=36*Math.cos(phase);
+    vpx=vw+vRel*utx;vpy=vRel*uty;
+    atPeak=Math.abs(fW-.58)<.11;
+   }
+   return floor(baseY)+path(wedgePath,'#c7d9cb',ink,2.2)
+    +circle(px,py,r,sand)
+    +arrow(px,py,vpx,vpy,'vш',red,px+vpx+4,py+vpy-6)
+    +(vw>3?arrow(wedgeX+140,baseY-24,vw,0,'vг',blue,wedgeX+144+vw,baseY-20):'')
+    +label(165,238,atPeak?'Максимальная высота: vш = vг = u (относительная v = 0)':'Шайба въезжает на подвижную горку (pₓ = const)',green,13);
+  }
+  case 'KIM-26-SUB-10': {
+   // Block ON TOP of plank ON the floor, moving HORIZONTALLY to the right within [95..560]!
+   const plankY=floorY-26,blockY=plankY-28,slip=p>.45;
+   const plankX=95+160*p+(slip?110*(p-.45)**2*4:0);
+   const blockX=plankX+56-(slip?64*(p-.45):0);
+   const fLen=slip?58:32;
+   return floor(floorY)+box(plankX,plankY,148,26,'#9fc9b7')+box(blockX,blockY,46,28)
+    +vec(plankX+148,plankY+13,fLen,0,'F',red)
+    +vec(blockX+46,blockY+14,slip?34:22,0,'Fтр',blue)
+    +label(165,238,slip?'Проскальзывание: aдоски > μg, aбр = μg':'Совместное движение: aбр = aдоски ≤ μg',slip?red:green,13);
+  }
+  case 'KIM-26-SUB-11': {
+   // True 1D elastic head-on collision: balls touch at p=0.45 then rebound with exact conservation of p and Ek!
+   const r1=12,r2=16,cy=floorY-r2,hitP=.45;
+   // m1=1, m2=2; v1=+2.2, v2=-0.6 -> v1'=-1.533, v2'=+1.267
+   const xc=320;
+   let x1,x2,v1,v2;
+   if(p<hitP){
+    const dt=hitP-p;
+    x1=xc-r1-260*dt;x2=xc+r2+110*dt;
+    v1=46;v2=-24;
+   }else{
+    const dt=p-hitP;
+    x1=xc-r1-185*dt;x2=xc+r2+155*dt;
+    v1=-36;v2=34;
+   }
+   return floor(floorY)+circle(x1,floorY-r1,r1,sand)+circle(x2,cy,r2,'#9fc9b7')
+    +vec(x1,floorY-r1-18,v1,0,p<hitP?'v₁':'v₁′',red)
+    +vec(x2,cy-22,v2,0,p<hitP?'v₂':'v₂′',blue)
+    +label(185,238,p<hitP?'Сближение до упругого удара':'После удара: сохраняются p и Ek',green,13);
+  }
+  case 'KIM-26-SUB-12': {
+   // Block m1 hits spring bumper on free block m2: exact continuous motion through all 4 phases!
+   const by=floorY-32,L0=88,w1=38,w2=44;
+   const x2Start=320,x1Contact=x2Start-L0-w1; // 194
+   const cm0=(x1Contact+w1+x2Start)/2; // 276 (exact midpoint at contact!)
+   let x1,x2,v1,v2,stage;
+   if(p<.22){
+    const f=p/.22;
+    x2=x2Start;x1=105+(x1Contact-105)*f;v1=46;v2=0;
+    stage='Сближение (v₁ = v₀, v₂ = 0)';
+   }else if(p<.74){
+    const f=(p-.22)/.52,tau=f*pi;
+    const cm=cm0+104*f,comp=42*Math.sin(tau);
+    x1=cm-w1-(L0-comp)/2;x2=cm+(L0-comp)/2;
+    v1=23+23*Math.cos(tau);v2=23-23*Math.cos(tau);
+    stage=Math.abs(f-.5)<.12?'Макс. сжатие: скорости равны (v₁ = v₂ = u)':f<.5?'Сжатие пружины':'Разжатие пружины';
+   }else{
+    const f=(p-.74)/.26;
+    const cmEnd=cm0+104;
+    x1=cmEnd-w1-L0/2+4*f;
+    x2=cmEnd+L0/2+108*f;
+    v1=6;v2=46;
+    stage='Разлёт брусков после взаимодействия';
+   }
+   const springLeft=Math.max(x1+w1,x2-L0);
+   return floor(floorY)+box(x1,by,w1,32)+box(x2,by,w2,32,'#9fc9b7')
+    +coil(springLeft,x2,by+16)
+    +(v1>3?vec(x1+w1/2,by-10,v1,0,p<.22?'v₀':p<.74?'v₁':'v₁′',red):'')
+    +(v2>3?vec(x2+w2/2,by-10,v2,0,p<.74?'v₂':'v₂′',blue):'')
+    +label(170,238,stage,green,13);
+  }
+  default:return kim16Svg(id,p);
+ }
+}
+
+function kim16Svg(id,p){
+ const floorY=204;
+ switch(id){
+  case 'KIM-01-SUB-01': {
+   const gx=68,gy=116,gw=224;
+   const t=8*p,vx=t<=4?10:10-4*(t-4);
+   const px=gx+t*28,py=gy-vx*5;
+   const xDisp=t<=4?10*t:40+10*(t-4)-2*(t-4)*(t-4);
+   const cartX=365+xDisp*3.5;
+   return line(gx,52,gx,156,ink,1.6)+line(gx-6,gy,gx+gw+14,gy,ink,1.6)
+    +label(gx-28,58,'vₓ',ink,12)+label(gx+gw+16,gy+4,'t,с',ink,12)
+    +line(gx+112,66,gx+112,gy,dim,1,'3 3')+label(gx+108,gy+14,'4',dim,11)+label(gx+220,gy+14,'8',dim,11)
+    +label(gx-22,70,'10',dim,11)+label(gx-22,150,'−6',dim,11)
+    +path('M'+gx+' 66 H'+(gx+112)+' L'+(gx+224)+' 146','none',blue,2.5)
+    +circle(px,py,5,red,ink)
+    +line(345,156,595,156,dim,3)+cart(cartX,155,44)
+    +vec(cartX,136,vx*4.2,0,'vₓ',vx>=0?green:red)
+    +label(355,68,'t = '+compact(t)+' с · vₓ = '+compact(vx)+' м/с',ink,13)
+    +label(355,88,t<=4?'aₓ = 0 (равномерно)':'aₓ = (−6 − 10)/4 = −4 м/с²',t<=4?green:red,13)
+    +label(145,236,'Наклон прямой на vₓ(t) определяет знак и модуль ускорения',green,13);
+  }
+  case 'KIM-01-SUB-02': {
+   const gx=76,gy=114,t=8*p;
+   const vx=t<=4?4:4-2*(t-4);
+   const xOf=tt=>gx+tt*34,yOf=vv=>gy-vv*14;
+   const tp=Math.min(t,6),vp=tp<=4?4:4-2*(tp-4);
+   let posPoly='M'+xOf(0)+' '+gy+' L'+xOf(0)+' '+yOf(4);
+   if(tp<=4)posPoly+=' L'+xOf(tp)+' '+yOf(4)+' L'+xOf(tp)+' '+gy+' Z';
+   else posPoly+=' L'+xOf(4)+' '+yOf(4)+' L'+xOf(tp)+' '+yOf(vp)+' L'+xOf(tp)+' '+gy+' Z';
+   let negPoly='';
+   if(t>6)negPoly='M'+xOf(6)+' '+gy+' L'+xOf(t)+' '+yOf(vx)+' L'+xOf(t)+' '+gy+' Z';
+   const sPlus=tp<=4?4*tp:16+(4+vp)/2*(tp-4);
+   const sMinus=t>6?Math.abs(vx)/2*(t-6):0;
+   return path(posPoly,'rgba(53,103,151,0.22)','none')+(negPoly?path(negPoly,'rgba(188,81,50,0.24)','none'):'')
+    +line(gx,44,gx,184,ink,1.6)+line(gx-6,gy,gx+292,gy,ink,1.8)
+    +label(gx-26,50,'vₓ',ink,12)+label(gx+296,gy+4,'t,с',ink,12)
+    +label(xOf(4)-4,gy+15,'4',dim,11)+label(xOf(6)-4,gy+15,'6',dim,11)+label(xOf(8)-4,gy-7,'8',dim,11)
+    +label(gx-18,yOf(4)+4,'4',dim,11)+label(gx-24,yOf(-4)+4,'−4',dim,11)
+    +path('M'+xOf(0)+' '+yOf(4)+' H'+xOf(4)+' L'+xOf(8)+' '+yOf(-4),'none',ink,2.4)
+    +circle(xOf(t),yOf(vx),5,red,ink)
+    +label(402,68,'S₊ = '+compact(sPlus)+' м',blue,14)
+    +label(402,92,'|S₋| = '+compact(sMinus)+' м',red,14)
+    +label(402,126,'Путь S = '+compact(sPlus+sMinus)+' м',green,14)
+    +label(402,150,'Δx = '+compact(sPlus-sMinus)+' м',ink,14)
+    +label(145,236,'Для пути площади складываются по модулю: S = S₊ + |S₋|',green,13);
+  }
+  case 'KIM-01-SUB-03': {
+   const gx=68,gy=118,t=15*p;
+   const xVal=t<=5?-10+4*t:t<=10?10:10-2*(t-10);
+   const vVal=t<5?4:t<10?0:-2;
+   const xOf=tt=>gx+tt*15,yOf=xx=>gy-xx*4.5;
+   const cartX=455+xVal*8.5;
+   return line(gx,56,gx,174,ink,1.6)+line(gx-6,gy,gx+244,gy,ink,1.6)
+    +label(gx-24,62,'x,м',ink,12)+label(gx+246,gy+4,'t,с',ink,12)
+    +label(xOf(5)-4,gy+14,'5',dim,11)+label(xOf(10)-6,gy+14,'10',dim,11)+label(xOf(15)-6,gy+14,'15',dim,11)
+    +label(gx-24,yOf(10)+4,'10',dim,11)+label(gx-28,yOf(-10)+4,'−10',dim,11)
+    +path('M'+xOf(0)+' '+yOf(-10)+' L'+xOf(5)+' '+yOf(10)+' H'+xOf(10)+' L'+xOf(15)+' '+yOf(0),'none',green,2.5)
+    +circle(xOf(t),yOf(xVal),5,red,ink)
+    +line(355,156,575,156,dim,3)+line(455,146,455,166,dim,1.4,'3 3')+label(451,180,'0',dim,11)
+    +cart(cartX,155,40)+(vVal!==0?vec(cartX,135,vVal*11,0,'vₓ',vVal>0?green:red):label(cartX-18,125,'покой',blue,12))
+    +label(360,70,'t = '+compact(t)+' с · x = '+compact(xVal)+' м',ink,13)
+    +label(360,92,'vₓ = '+compact(vVal)+' м/с',vVal===0?blue:vVal>0?green:red,13)
+    +label(145,236,'На графике x(t) скорость равна наклону, а горизонталь — покой',green,13);
+  }
+  case 'KIM-01-SUB-04': {
+   const gx=76,gy=132,t=5*p;
+   const xOf=tt=>gx+tt*44,yOf=aa=>gy-aa*24;
+   const t1=Math.min(t,2),t2=Math.max(0,t-2);
+   const dv1=3*t1,dv2=-1*t2,vx=2+dv1+dv2;
+   return path('M'+xOf(0)+' '+gy+' V'+yOf(3)+' H'+xOf(t1)+' V'+gy+' Z','rgba(25,99,86,0.22)','none')
+    +(t2>0?path('M'+xOf(2)+' '+gy+' V'+yOf(-1)+' H'+xOf(t)+' V'+gy+' Z','rgba(188,81,50,0.24)','none'):'')
+    +line(gx,44,gx,174,ink,1.6)+line(gx-6,gy,gx+242,gy,ink,1.6)
+    +label(gx-28,50,'aₓ',ink,12)+label(gx+244,gy+4,'t,с',ink,12)
+    +label(xOf(2)-4,gy+15,'2',dim,11)+label(xOf(5)-4,gy+15,'5',dim,11)
+    +label(gx-16,yOf(3)+4,'3',dim,11)+label(gx-22,yOf(-1)+4,'−1',dim,11)
+    +line(xOf(0),yOf(3),xOf(2),yOf(3),green,3)+line(xOf(2),yOf(3),xOf(2),yOf(-1),dim,1.2,'3 3')+line(xOf(2),yOf(-1),xOf(5),yOf(-1),red,3)
+    +circle(xOf(t),yOf(t<=2?3:-1),5,ink,ink)
+    +label(355,66,'Начальная v₀ₓ = 2 м/с',blue,14)
+    +label(355,92,'Δvₓ = '+compact(dv1+dv2)+' м/с',ink,14)
+    +label(355,122,'vₓ(t) = v₀ₓ + Δvₓ = '+compact(vx)+' м/с',green,14)
+    +label(145,236,'Площадь под aₓ(t) даёт только приращение Δvₓ — не забудь v₀ₓ!',green,13);
+  }
+  case 'KIM-01-SUB-05': {
+   const gx=68,gy=168,t=4*p;
+   const xOf=tt=>gx+tt*54,yOf=xx=>gy-xx*10.5;
+   let dPath='';for(let i=0;i<=40;i++){const tt=4*i/40,xx=4+6*tt-1.5*tt*tt;dPath+=(i?'L':'M')+xOf(tt)+' '+yOf(xx)+' ';}
+   const xVal=4+6*t-1.5*t*t,vVal=6-3*t;
+   const cartX=360+xVal*19;
+   return line(gx,42,gx,178,ink,1.6)+line(gx-6,gy,gx+234,gy,ink,1.6)
+    +label(gx-22,48,'x,м',ink,12)+label(gx+238,gy+4,'t,с',ink,12)
+    +line(xOf(2),yOf(10),xOf(2),gy,red,1.2,'4 3')+circle(xOf(2),yOf(10),3.5,red)
+    +label(xOf(2)-16,yOf(10)-10,'vₓ = 0',red,12)+label(xOf(2)-4,gy+14,'2',dim,11)+label(xOf(4)-4,gy+14,'4',dim,11)
+    +path(dPath,'none',blue,2.4)+circle(xOf(t),yOf(xVal),5,red,ink)
+    +line(355,156,580,156,dim,3)+cart(cartX,155,40)
+    +vec(cartX,134,vVal*8,0,'vₓ',vVal>=0?green:red)
+    +label(358,66,'x(t) = 4 + 6t − 1,5t² ⇒ aₓ = −3 м/с²',ink,13)
+    +label(358,90,'t = '+compact(t)+' с · vₓ = '+compact(vVal)+' м/с',Math.abs(vVal)<.35?red:green,13)
+    +label(145,236,'В вершине параболы x(t) скорость равна нулю — тело разворачивается',green,13);
+  }
+  case 'KIM-01-SUB-06': {
+   const ox=175,oy=170;
+   const y1=oy-115*p,x2=ox+145*p;
+   return path('M155 24H195V205H155Z','#dce5dd','none')+path('M70 150H355V190H70Z','#dce5dd','none')
+    +line(ox,24,ox,205,dim,1,'5 4')+line(70,oy,355,oy,dim,1,'5 4')+circle(ox,oy,3.5,ink)
+    +box(ox-10,y1-14,20,28,'#9fc9b7')+vec(ox,y1-14,0,-36,'v₁',blue)
+    +box(x2-14,oy-10,28,20,sand)+vec(x2+14,oy,48,0,'v₂',red)
+    +arrow(510,165,0,-72,'v₁ = 6',blue,516,125)
+    +arrow(510,165,-96,0,'−v₂ = −8',red,426,184)
+    +arrow(510,165,-96,-72,'v₁₂ = 10',green,435,105)
+    +line(414,165,414,93,dim,1,'3 3')+line(414,93,510,93,dim,1,'3 3')
+    +label(135,236,'Перпендикулярные дороги: v₁₂ = √(v₁² + v₂²) = √(6² + 8²) = 10 м/с',green,13);
+  }
+  case 'KIM-01-SUB-08': {
+   const t=3*p,yPhys=20*t-5*t*t,vy=20-10*t;
+   const baseY=196,scale=6.4,y=baseY-yPhys*scale,cx=210;
+   const sPath=t<=2?yPhys:20+(20-yPhys);
+   return floor(baseY+6)+line(cx,58,cx,baseY,dim,1.2,'4 4')
+    +line(cx-26,baseY-20*scale,cx+26,baseY-20*scale,red,1.2,'4 3')+label(cx+32,baseY-20*scale+4,'H = 20 м (t = 2 с)',red,12)
+    +circle(cx,y,9,sand)+(Math.abs(vy)>1?vec(cx+14,y,0,-vy*2.2,'vᵧ',vy>0?green:red):label(cx+16,y+4,'vᵧ = 0',red,12))
+    +label(375,78,'t = '+compact(t)+' с',ink,14)
+    +label(375,106,'Высота (Δy) = '+compact(yPhys)+' м',blue,14)
+    +label(375,134,'Пройденный путь S = '+compact(sPath)+' м',green,14)
+    +label(375,162,t>2?'После разворота S > Δy!':'Идёт подъём: S = Δy',t>2?red:dim,13)
+    +label(145,236,'При t > tпод путь больше перемещения: S = H + (H − y)',green,13);
+  }
+  case 'KIM-01-SUB-10': {
+   const baseY=198,topY=56,H=baseY-topY;
+   const y=topY+H*p*p,xDrop=175,xThrow=240+260*p;
+   let traj='';for(let i=0;i<=30;i++){const f=i/30;traj+=(i?'L':'M')+(240+260*f)+' '+(topY+H*f*f)+' ';}
+   return floor(baseY+6)+box(130,topY+4,110,baseY-topY,'#d6e2d7')
+    +line(xDrop,topY,xDrop,baseY,dim,1,'4 4')+path(traj,'none',dim,1.5)
+    +line(xDrop,y,xThrow,y,green,1.2,'4 4')
+    +circle(xDrop,y,8,'#9fc9b7')+vec(xDrop,y,0,36*p,'vᵧ',blue)
+    +circle(xThrow,y,8,sand)+vec(xThrow,y,38,0,'v₀',red)+vec(xThrow,y,0,36*p,'vᵧ',blue)
+    +label(135,236,'Оба шара падают одновременно: время tпад = √(2H/g) не зависит от v₀',green,13);
+  }
+  case 'KIM-02-SUB-01': {
+   const ox=155,oy=172,dx=4*p*p*42,dy=-3*p*p*42;
+   const x=ox+dx,y=oy+dy;
+   return line(ox,oy,ox+200,oy-150,dim,1.2,'4 4')
+    +box(x-16,y-16,32,32)
+    +arrow(x,y,0,-48,'F₁=3 Н',blue,x-54,y-44)
+    +arrow(x,y,64,0,'F₂=4 Н',green,x+48,y+18)
+    +line(x,y-48,x+64,y-48,dim,1,'3 3')+line(x+64,y,x+64,y-48,dim,1,'3 3')
+    +arrow(x,y,64,-48,'F=5 Н',red,x+70,y-48)
+    +label(145,236,'Векторное сложение: F = √(3² + 4²) = 5 Н;   a = F/m',green,13);
+  }
+  case 'KIM-02-SUB-02': {
+   const cx=165,cy=124,R0=42;
+   const mult=1+2*p,dist=R0*mult,sx=cx+dist;
+   const fLen=76/(mult*mult);
+   return circle(cx,cy,R0,'#c6ddd6',ink)+circle(cx,cy,3,ink)+label(cx-12,cy+5,'M',ink,14)
+    +line(cx,cy,sx,cy,dim,1.2,'4 4')+circle(sx,cy,9,sand)
+    +arrow(sx,cy,-fLen,0,'F',red,sx-fLen-16,cy-12)
+    +line(cx,cy+56,cx+R0,cy+56,blue,1.5)+label(cx+12,cy+72,'R₀',blue,12)
+    +(dist>R0+10?line(cx+R0,cy+56,sx,cy+56,green,1.5)+label((cx+R0+sx)/2-6,cy+72,'h',green,12):'')
+    +label(355,66,'r = R₀ + h = '+compact(mult)+' R₀',ink,14)
+    +label(355,92,'F / F₀ = 1 / '+compact(mult*mult)+' = '+compact(1/(mult*mult)),red,14)
+    +label(155,236,'Сила тяготения убывает как квадрат расстояния: F ∝ 1/(R₀ + h)²',green,13);
+  }
+  case 'KIM-02-SUB-04': {
+   const wallX=115,l0=165,dl=140*p,bx=wallX+l0+dl;
+   return floor(182)+line(wallX,98,wallX,182,ink,5)
+    +line(wallX+l0,82,wallX+l0,188,dim,1.3,'4 4')+label(wallX+l0-10,74,'l₀',dim,13)
+    +coil(wallX,bx,156)+box(bx,134,42,46)
+    +arrow(bx+42,156,20+dl*.45,0,'F',red,bx+66+dl*.45,160)
+    +(dl>6?arrow(bx,156,-(18+dl*.42),0,'Fупр',blue,bx-42-dl*.42,144):'')
+    +line(wallX,204,wallX+l0,204,blue,1.8)+label(wallX+l0/2-8,218,'l₀',blue,12)
+    +(dl>14?line(wallX+l0,204,bx,204,red,2.2)+label(wallX+l0+dl/2-12,218,'Δl',red,12):'')
+    +label(135,244,'В закон Гука подставляется только удлинение Δl = l − l₀ (не вся длина l!)',green,13);
+  }
+  case 'KIM-02-SUB-05': {
+   const slip=p>.45,fExt=10*p,fTr=slip?4.5:fExt;
+   const bx=slip?110+115*(p-.45)/.55:110;
+   const gx=355,gy=176,gw=205;
+   const fx=gx+fExt*20,fy=gy-fTr*18;
+   const threshX=gx+4.5*20,threshY=gy-4.5*18;
+   return line(65,176,295,176,dim,3)+box(bx,144,48,32)
+    +arrow(bx+48,160,12+fExt*5.5,0,'F',red,bx+62+fExt*5.5,156)
+    +arrow(bx,172,-(12+fTr*5.5),0,'Fтр',blue,bx-36-fTr*5.5,164)
+    +label(85,96,slip?'Скольжение: Fтр = μN = const':'Покой: Fтр = Fвнеш',slip?red:blue,13)
+    +line(gx,56,gx,gy+6,ink,1.6)+line(gx-6,gy,gx+gw,gy,ink,1.6)
+    +label(gx-28,62,'Fтр',ink,12)+label(gx+gw-20,gy+16,'Fвнеш',ink,12)
+    +line(threshX,threshY,threshX,gy,dim,1,'3 3')+label(threshX-10,gy+14,'μN',red,11)
+    +line(gx,gy,threshX,threshY,blue,2.4)+line(threshX,threshY,gx+195,threshY,red,2.4)
+    +circle(fx,fy,5,green,ink)
+    +label(140,236,'Сначала проверь порог μN: при F ≤ μN тело покоится и Fтр = F',green,13);
+  }
+  case 'KIM-02-SUB-06': {
+   const ox=115,oy=196,topX=115,topY=76,footX=355,footY=196;
+   const dx=footX-topX,dy=footY-topY,L=Math.hypot(dx,dy),c=dx/L,s=dy/L,deg=Math.atan2(dy,dx)*180/pi;
+   const dist=48+(L-86)*p*p;
+   const bx=topX+dist*c+14*s,by=topY+dist*s-14*c;
+   return floor(oy)+path('M'+ox+' '+oy+'H'+footX+'L'+topX+' '+topY+'Z','#d4e0d4',ink,2)
+    +'<g transform="translate('+bx+' '+by+') rotate('+deg+')">'+box(-20,-13,40,26)+'</g>'
+    +arrow(bx,by,0,48,'mg',red,bx+8,by+48)
+    +arrow(bx,by,40*s,-40*c,'N',blue,bx+40*s+6,by-40*c-4)
+    +arrow(bx,by,-28*c,-28*s,'Fтр',ink,bx-28*c-30,by-28*s-4)
+    +label(395,78,'N = mg cos α',blue,14)+label(395,104,'Fтр = μmg cos α',ink,14)
+    +label(395,132,'a = g(sin α − μ cos α)',green,14)
+    +label(140,236,'Реакция опоры N = mg cos α (не mg!), а масса в ускорении сокращается',green,13);
+  }
+  case 'KIM-02-SUB-08': {
+   const x1=80+190*p,y1=114-52*Math.sin(p*pi);
+   const x2=365+190*p,y2=118+52*Math.sin(p*pi);
+   return path('M75 118 Q175 14 275 118','none',blue,3)
+    +box(x1-14,y1-14,28,14,sand)+arrow(x1,y1-7,0,34,'mg',red,x1+8,y1+26)+arrow(x1,y1-7,0,-20,'N',blue,x1+8,y1-26)
+    +label(95,152,'Выпуклый: aцс ↓',blue,13)+label(85,172,'P = m(g − v²/R) < mg',red,13)
+    +path('M360 118 Q460 222 560 118','none',green,3)
+    +box(x2-14,y2-14,28,14,'#9fc9b7')+arrow(x2,y2-7,0,28,'mg',red,x2+8,y2+22)+arrow(x2,y2-7,0,-44,'N',green,x2+8,y2-48)
+    +label(385,64,'Вогнутый: aцс ↑',green,13)+label(375,84,'P = m(g + v²/R) > mg',green,13)
+    +label(135,236,'Направляй ось к центру кривизны дуги: знак у v²/R задаётся направлением aцс',green,13);
+  }
+  case 'KIM-02-SUB-09': {
+   const phase=p<.33?1:p<.66?0:-1;
+   const cabY=52-24*Math.sin(p*pi);
+   const P=phase===1?720:phase===0?600:480;
+   const nLen=phase===1?48:phase===0?38:28;
+   return box(215,cabY,160,136,'#f3f5ed')+line(295,12,295,cabY,ink,3)
+    +box(255,cabY+116,80,14,'#c7d7ca')+box(271,cabY+76,48,40,sand)
+    +arrow(284,cabY+96,0,-nLen,'N',blue,250,cabY+96-nLen)
+    +arrow(306,cabY+96,0,38,'mg',red,314,cabY+132)
+    +(phase!==0?arrow(410,cabY+68,0,-phase*34,'a',green,420,cabY+68-phase*24):label(400,cabY+72,'a = 0',dim,13))
+    +label(415,122,'Весы: P = '+P+' Н',phase===1?red:phase===-1?blue:ink,14)
+    +label(415,146,phase===1?'Ускорение вверх: перегрузка':phase===0?'v = const: P = mg':'Ускорение вниз: P < mg',green,13)
+    +label(145,236,'Вес P = m(g ± a) зависит от направления ускорения a, а не скорости v',green,13);
+  }
+  case 'KIM-03-SUB-01': {
+   const hitP=.45,hit=p>=hitP;
+   const x1=hit?220+110*(p-hitP)/.55:80+140*(p/hitP);
+   const x2=hit?x1+36:256;
+   const ekBar=hit?40:120,qBar=hit?80:0;
+   return line(65,184,385,184,dim,3)+box(x1-18,154,36,30,sand)+box(x2-18,154,36,30,'#9fc9b7')
+    +vec(x1,142,hit?28:56,0,hit?'u':'v₁',red)
+    +line(425,184,580,184,ink,1.6)
+    +box(445,184-ekBar,38,ekBar,'#8ab8a8')+label(453,199,'Eк',green,12)
+    +(qBar>0?box(508,184-qBar,38,qBar,'#e0a48c')+label(520,199,'Q',red,12):'')
+    +label(420,54,hit?'После удара: p = const, Eк ↓':'До удара: вся энергия в Eк₁',hit?red:green,13)
+    +label(140,236,'При абсолютно неупругом ударе импульс сохраняется, а Q = Eк₁ − Eк₂',green,13);
+  }
+  case 'KIM-03-SUB-02': {
+   const deg=150*p,rad=deg*pi/180,bx=150+175*p;
+   const fx=64*Math.cos(rad),fy=-64*Math.sin(rad);
+   const workSign=deg<86?'A > 0 (разгон)':deg<94?'A = 0 (F ⊥ s)':'A < 0 (торможение)';
+   return floor(182)+box(bx-24,148,48,34)
+    +arrow(bx,165,fx,fy,'F',red,bx+fx+6,165+fy-6)
+    +arrow(bx-24,194,95,0,'s',green,bx+76,198)
+    +(Math.abs(fx)>6?line(bx,165,bx+fx,165,blue,2.2,'4 3'):'')
+    +label(395,72,'α = '+Math.round(deg)+'° · cos α = '+compact(Math.cos(rad)),ink,14)
+    +label(395,98,workSign,deg<86?green:deg<94?blue:red,14)
+    +label(185,236,'Работа постоянной силы: A = F·s·cos α',green,13);
+  }
+  case 'KIM-03-SUB-03': {
+   const x=90+270*p,hNorm=(1-p)*(1-p),y=184-112*hNorm;
+   let hill='M90 72 ';for(let i=1;i<=24;i++){const f=i/24;hill+='L'+(90+270*f)+' '+(184-112*(1-f)*(1-f))+' ';}
+   const epH=110*hNorm,ekH=110*(1-hNorm);
+   return floor(192)+path(hill+'V192 H90 Z','#d7e5d8',ink,2)+circle(x,y-8,8,sand)
+    +line(425,192,585,192,ink,1.6)+line(425,82,585,82,dim,1,'4 3')+label(530,76,'E = const',dim,11)
+    +(epH>1?box(445,192-epH,40,epH,'#8ab8a8'):'')+label(455,208,'Eп',green,12)
+    +(ekH>1?box(508,192-ekH,40,ekH,'#8bb3d1'):'')+label(518,208,'Eк',blue,12)
+    +label(135,238,'Без трения: Eп + Eк = const; скорость внизу v = √(2gH) не зависит от m',green,13);
+  }
+  case 'KIM-03-SUB-04': {
+   const wallX=95,relP=.5;
+   const comp=p<relP?1-p/relP:0;
+   const springEnd=wallX+125-65*comp;
+   const ballX=p<relP?springEnd+11:wallX+125+11+175*(p-relP)/.5;
+   const eSpr=105*comp*comp,eKin=105*(1-comp*comp);
+   return floor(186)+line(wallX,115,wallX,186,ink,5)+coil(wallX,springEnd,174)+circle(ballX,174,11,sand)
+    +(p>=relP?vec(ballX,156,52,0,'v',blue):'')
+    +line(430,186,580,186,ink,1.6)
+    +(eSpr>1?box(448,186-eSpr,38,eSpr,'#e9b172'):'')+label(452,202,'Eупр',red,12)
+    +(eKin>1?box(508,186-eKin,38,eKin,'#8bb3d1'):'')+label(518,202,'Eк',blue,12)
+    +label(165,238,'Энергия пружины переходит в движение: kx²/2 = mv²/2',green,13);
+  }
+  case 'KIM-04-SUB-01': {
+   const pivX=320,pivY=144,l1=120,l2=50+80*p;
+   const bal=Math.abs(l2-80)<9;
+   const tilt=bal?0:(l2-80)*.14;
+   const ang=tilt*pi/180,c=Math.cos(ang),s=Math.sin(ang);
+   const lx=pivX-l1*c,ly=pivY-l1*s,rx=pivX+l2*c,ry=pivY+l2*s;
+   return floor(204)+path('M320 146L298 204H342Z','#becfc2',ink,2)
+    +line(pivX-160*c,pivY-160*s,pivX+160*c,pivY+160*s,ink,6)+circle(pivX,pivY,4,ink)
+    +box(lx-16,ly-28,32,26,sand)+arrow(lx,ly,0,42,'F₁=20Н',red,lx-22,ly+56)
+    +box(rx-16,ry-28,32,26,'#9fc9b7')+arrow(rx,ry,0,54,'F₂=30Н',blue,rx-16,ry+68)
+    +label(165,238,bal?'Равновесие: F₁l₁ = F₂l₂ (20·0,3 = 30·0,2)':'Сдвигайте правый груз до равенства моментов M₁ = M₂',bal?green:ink,13);
+  }
+  case 'KIM-04-SUB-02': {
+   const ceilY=28,px=270,r=24,h=44*p,py=144-h,endY=130-2*h;
+   return line(150,ceilY,430,ceilY,ink,5)
+    +line(px-r,ceilY,px-r,py,ink,2)+circle(px,py,r,'#c7d7ca',ink)+circle(px,py,3,ink)
+    +line(px+r,py,px+r,endY,ink,2)+arrow(px+r,endY,0,-34,'F = mg/2',blue,px+r+10,endY-22)
+    +line(px,py,px,py+r+14,ink,2.5)+box(px-22,py+r+14,44,30,sand)+arrow(px,py+r+44,0,34,'mg',red,px+10,py+r+76)
+    +label(395,86,'Подъём груза: Δh = '+compact(h/44)+' м',green,13)
+    +label(395,112,'Ход нити: s = 2Δh = '+compact(2*h/44)+' м',blue,13)
+    +label(145,238,'Подвижный блок: выигрыш в силе в 2 раза, проигрыш в пути в 2 раза',green,13);
+  }
+  case 'KIM-04-SUB-03': {
+   const topW=78,botW=204;
+   const y1=140-62*p,y2=138,y3=110+78*p;
+   return path('M105 '+topW+'H535V'+botW+'H105Z','#c3e1dc','none')
+    +path('M105 56V'+botW+'H535V56','none',ink,3)+line(105,topW,535,topW,blue,1.6)
+    +circle(190,y1,14,sand)+label(140,48,'ρ₁ < ρж (всплывает)',green,12)
+    +circle(320,y2,14,'#9fc9b7')+label(275,48,'ρ₂ = ρж (плавает)',blue,12)
+    +circle(450,y3,14,'#b0b8c1')+label(415,48,'ρ₃ > ρж (тонет)',red,12)
+    +arrow(190,y1,0,-32,'FА',blue,162,y1-28)+arrow(190,y1,0,20,'mg',red,200,y1+22)
+    +arrow(450,y3,0,-22,'FА',blue,424,y3-18)+arrow(450,y3,0,34,'mg',red,460,y3+34)
+    +label(145,238,'Для утонувшего тела FА < mg (формулу FА = mg применять нельзя!)',green,13);
+  }
+  case 'KIM-04-SUB-04': {
+   const y0=128,amp=42,lam=160,phase=2*pi*p;
+   let d='';for(let x=80;x<=560;x+=4){const y=y0-amp*Math.sin(2*pi*(x-80)/lam-phase);d+=(x===80?'M':'L')+x+' '+y+' ';}
+   const px=240,py=y0-amp*Math.sin(2*pi*(px-80)/lam-phase);
+   const crest1=80+((phase/(2*pi)+.25)%1)*lam;
+   return line(70,y0,570,y0,dim,1.2,'4 4')+path(d,'none',blue,2.8)
+    +line(px,y0-amp-10,px,y0+amp+10,red,1.2,'3 3')+circle(px,py,7,red,ink)
+    +line(crest1,y0-amp-18,crest1+lam,y0-amp-18,green,2)+label(crest1+lam/2-5,y0-amp-24,'λ',green,14)
+    +arrow(465,62,56,0,'v = λν',green,472,54)
+    +label(125,236,'Гребень бежит вправо со скоростью v = λ/T, а частица колеблется вертикально',green,13);
+  }
+  case 'KIM-05-SUB-01': {
+   const gx=76,gy=176,t=4*p;
+   const xOf=tt=>gx+tt*72,yOf=xx=>gy-xx*10.5;
+   let p1='';for(let i=0;i<=40;i++){const tt=4*i/40,xx=2+8*tt-2*tt*tt;p1+=(i?'L':'M')+xOf(tt)+' '+yOf(xx)+' ';}
+   const x1=2+8*t-2*t*t,x2=4+2*t;
+   return line(gx,40,gx,186,ink,1.6)+line(gx-6,gy,gx+312,gy,ink,1.6)
+    +label(gx-24,46,'x,м',ink,12)+label(gx+316,gy+4,'t,с',ink,12)
+    +path(p1,'none',blue,2.4)+line(xOf(0),yOf(4),xOf(4),yOf(12),green,2.2)
+    +circle(xOf(2),yOf(10),3.5,red)+label(xOf(2)-16,yOf(10)-12,'v₁ₓ=0',red,11)
+    +circle(xOf(t),yOf(x1),5,blue,ink)+circle(xOf(t),yOf(x2),5,green,ink)
+    +label(412,68,'Синяя: ветви вниз ⇒ a₁ₓ < 0',blue,13)
+    +label(412,92,'Зелёная: прямая ⇒ v₂ = const',green,13)
+    +label(412,118,'Пересечение x(t) = встреча!',red,13)
+    +label(130,236,'На графике x(t) точка пересечения означает встречу, а не равенство скоростей',green,13);
+  }
+  case 'KIM-05-SUB-02': {
+   const t=4*p,v=1-Math.exp(-1.4*t);
+   const yBall=46+135*p;
+   const gx=320,gy=176;
+   let curve='';for(let i=0;i<=40;i++){const tt=4*i/40,vv=1-Math.exp(-1.4*tt);curve+=(i?'L':'M')+(gx+tt*60)+' '+(gy-vv*102)+' ';}
+   return line(155,34,155,198,dim,1,'4 4')+circle(155,yBall,11,sand)
+    +arrow(155,yBall,0,42,'mg',red,170,yBall+40)
+    +(v>.06?arrow(155,yBall,0,-42*v,'Fсопр',blue,96,yBall-38*v):'')
+    +line(gx,52,gx,gy+6,ink,1.6)+line(gx-6,gy,gx+255,gy,ink,1.6)
+    +line(gx,gy-102,gx+245,gy-102,green,1.2,'4 3')+label(gx+182,gy-108,'vуст (a = 0)',green,11)
+    +path(curve,'none',blue,2.4)+circle(gx+t*60,gy-v*102,5,red,ink)
+    +label(140,236,'При выходе на постоянную скорость Fсопр = mg, а ускорение падает до 0',green,13);
+  }
+  case 'KIM-05-SUB-06': {
+   const cylX=210,w=58,H=108,subFrac=.25+.55*p,hSub=H*subFrac,hTop=H-hSub;
+   const waterY=118,cylTop=waterY-hTop;
+   return path('M145 '+waterY+'H335V208H145Z','#c3e1dc','none')
+    +path('M145 50V208H335V50','none',ink,3)+line(145,waterY,335,waterY,blue,1.8)
+    +box(cylX,cylTop,w,H,sand)
+    +line(cylX+w+14,waterY,cylX+w+14,cylTop+H,red,2.2)+label(cylX+w+20,waterY+hSub/2+4,'hпогр',red,12)
+    +line(cylX-14,cylTop,cylX-14,waterY,dim,1.8)+label(cylX-52,cylTop+hTop/2+4,'hнад',dim,12)
+    +label(375,78,'Доля погружения: '+Math.round(subFrac*100)+'%',blue,14)
+    +label(375,106,'ρт / ρж = hпогр / H = '+compact(subFrac),green,14)
+    +label(375,134,'Давление на дно: p = ρж·g·hпогр',red,13)
+    +label(135,238,'Не путай hнад и hпогр: в формулу Архимеда входит только погружённая часть!',green,13);
+  }
+  case 'KIM-05-SUB-07': {
+   const eqX=320,A=115,ang=2*pi*p,x=eqX+A*Math.cos(ang),v=-Math.sin(ang),a=-Math.cos(ang);
+   const atEdge=Math.abs(Math.cos(ang))>.85,atMid=Math.abs(Math.cos(ang))<.22;
+   return floor(168)+line(100,110,100,168,ink,5)
+    +line(eqX-A,92,eqX-A,176,red,1.2,'4 3')+label(eqX-A-14,84,'−A',red,12)
+    +line(eqX,92,eqX,176,blue,1.2,'4 3')+label(eqX-10,84,'0',blue,12)
+    +line(eqX+A,92,eqX+A,176,red,1.2,'4 3')+label(eqX+A-10,84,'+A',red,12)
+    +coil(100,x-22,148)+box(x-22,128,44,40)
+    +(Math.abs(v)>.08?vec(x,116,58*v,0,'v',blue):'')+(Math.abs(a)>.08?vec(x,182,58*a,0,'a',red):'')
+    +label(135,236,atEdge?'Край (±A): v = 0, |a| = max, Eп = max':atMid?'Центр (x = 0): |v| = max, a = 0, Eк = max':'Колебания между −A и +A: ускорение всегда к центру',atEdge?red:atMid?blue:green,13);
+  }
+  case 'KIM-05-SUB-08': {
+   const gx=305,gy=184,gw=260,nu=0.2+1.6*p;
+   const amp=1/Math.hypot(1-nu*nu,.28*nu);
+   const aNorm=Math.min(1,amp/3.57);
+   let bell='';for(let i=0;i<=50;i++){const n=0.2+1.6*i/50,aVal=Math.min(1,1/(Math.hypot(1-n*n,.28*n)*3.57));bell+=(i?'L':'M')+(gx+(n-.2)/1.6*gw)+' '+(gy-aVal*118)+' ';}
+   const xPend=155+52*aNorm*Math.sin(p*12*pi);
+   const px=gx+(nu-.2)/1.6*gw,py=gy-aNorm*118;
+   const nu0x=gx+(.8/1.6)*gw;
+   return line(155,40,xPend,152,ink,2)+circle(155,40,4,ink)+circle(xPend,152,11,sand)
+    +label(95,186,'νвын = '+compact(nu)+' ν₀',ink,13)
+    +line(gx,50,gx,gy+6,ink,1.6)+line(gx-6,gy,gx+gw+10,gy,ink,1.6)
+    +line(nu0x,56,nu0x,gy,red,1.2,'4 3')+label(nu0x-10,gy+16,'ν₀',red,12)
+    +path(bell,'none',green,2.5)+circle(px,py,5.5,red,ink)
+    +label(145,238,Math.abs(nu-1)<.14?'РЕЗОНАНС (νвын = ν₀): амплитуда максимальна!':'Тело всегда колеблется на частоте внешней силы νвын',Math.abs(nu-1)<.14?red:green,13);
+  }
+  case 'KIM-06-SUB-01': {
+   const cx=235,cy=124,R=88-42*p,ang=2*pi*(p*1.1+p*p*.9);
+   const sx=cx+R*Math.cos(ang),sy=cy-R*Math.sin(ang);
+   const vLen=28+34*p;
+   return circle(cx,cy,88,'none',dim)+circle(cx,cy,46,'none',dim)
+    +circle(cx,cy,R,'none',green)+circle(cx,cy,18,'#9fc9b7',ink)
+    +circle(sx,sy,7,sand)+vec(sx,sy,-vLen*Math.sin(ang),-vLen*Math.cos(ang),'v',red)
+    +label(375,78,'Радиус орбиты R ↓',blue,14)
+    +label(375,106,'Скорость v = √(GM/R) ↑',red,14)
+    +label(375,134,'Период T ∝ R³/² ↓',green,14)
+    +label(135,238,'На более низкой орбите спутник летит БЫСТРЕЕ, а период обращения МЕНЬШЕ',green,13);
+  }
+  case 'KIM-06-SUB-02': {
+   const x0=55,x1=245,baseY=186,H=96;
+   const bx=x0+(x1-x0)*p,by=baseY-4*H*p*(1-p);
+   const ax=305,ay=166,gw=108;
+   const bxG=465,byG=166;
+   let ekPath='';for(let i=0;i<=24;i++){const f=i/24,ek=.35+.65*(2*f-1)**2;ekPath+=(i?'L':'M')+(bxG+gw*f)+' '+(byG-ek*82)+' ';}
+   const curEk=.35+.65*(2*p-1)**2;
+   return floor(baseY+4)+path('M'+x0+' '+baseY+' Q150 '+(baseY-2*H)+' '+x1+' '+baseY,'none',dim,1.8)
+    +circle(bx,by,7,sand)+vec(bx,by,30,0,'vₓ',blue)
+    +line(ax,70,ax,ay+4,ink,1.4)+line(ax-4,ay,ax+gw+8,ay,ink,1.4)+label(ax+18,62,'А: vₓ(t)',blue,12)
+    +line(ax,ay-52,ax+gw,ay-52,blue,2.4)+circle(ax+gw*p,ay-52,4.5,red,ink)
+    +line(bxG,70,bxG,byG+4,ink,1.4)+line(bxG-4,byG,bxG+gw+8,byG,ink,1.4)+label(bxG+18,62,'Б: Eк(t)',green,12)
+    +path(ekPath,'none',green,2.4)+circle(bxG+gw*p,byG-curEk*82,4.5,red,ink)
+    +label(125,236,'В вершине броска под углом vₓ ≠ 0, поэтому парабола Eк(t) не касается оси t',green,13);
+  }
+  case 'KIM-06-SUB-03': {
+   const deg=18+34*p,rad=deg*pi/180,c=Math.cos(rad),s=Math.sin(rad);
+   const ox=105,oy=196,L=250,tx=ox+L*c,ty=oy-L*s;
+   const bx=ox+130*c-13*s,by=oy-130*s-13*c;
+   const nLen=64*c,fLen=42*c;
+   return floor(oy)+line(ox,oy,tx,ty,ink,4.5)+circle(ox,oy,4,ink)
+    +'<g transform="translate('+bx+' '+by+') rotate('+(-deg)+')">'+box(-20,-13,40,26)+'</g>'
+    +arrow(bx,by,0,56,'mg',red,bx+8,by+54)
+    +arrow(bx,by,-nLen*s,-nLen*c,'N',blue,bx-nLen*s-18,by-nLen*c-4)
+    +arrow(bx,by,fLen*c,-fLen*s,'Fтр',ink,bx+fLen*c+6,by-fLen*s-4)
+    +label(390,74,'Угол α = '+Math.round(deg)+'° ↑',ink,14)
+    +label(390,102,'N = mg cos α ↓  ⇒  Fтр ↓',blue,14)
+    +label(390,130,'a = g(sin α − μ cos α) ↑',red,14)
+    +label(135,238,'С ростом угла α сила трения скольжения УМЕНЬШАЕТСЯ, а ускорение РАСТЁТ',green,13);
+  }
+  case 'KIM-06-SUB-04': {
+   const rho=800+400*p,subFrac=600/rho;
+   const waterY=118,ballR=26,cy=waterY-ballR*(1-2*subFrac);
+   return path('M140 '+waterY+'H340V204H140Z',p<.5?'#e7dfc4':'#bfe0db','none')
+    +path('M140 58V204H340V58','none',ink,3)+line(140,waterY,340,waterY,blue,1.6)
+    +circle(240,cy,ballR,sand)
+    +arrow(226,cy,0,-44,'FА',blue,196,cy-40)+arrow(254,cy,0,44,'mg',red,262,cy+44)
+    +label(375,78,'ρж = '+Math.round(rho)+' кг/м³ ↑',blue,14)
+    +label(375,106,'Сила Архимеда: FА = mg = const',green,14)
+    +label(375,134,'Глубина погружения: hпогр ↓ ('+Math.round(subFrac*100)+'%)',red,13)
+    +label(125,238,'Пока тело плавает, FА = mg НЕ меняется — уменьшается лишь объём погружения',green,13);
+  }
+  case 'KIM-06-SUB-06': {
+   const ang=2*pi*p,xNorm=Math.cos(ang),vNorm=-Math.sin(ang),epNorm=xNorm*xNorm;
+   const eqX=148,bx=eqX+58*xNorm;
+   const ax=275,ay=122,gw=130,bxG=445,byG=168;
+   let vPath='',ePath='';
+   for(let i=0;i<=36;i++){const f=i/36,ph=2*pi*f;vPath+=(i?'L':'M')+(ax+gw*f)+' '+(ay+44*Math.sin(ph))+' ';ePath+=(i?'L':'M')+(bxG+gw*f)+' '+(byG-88*Math.cos(ph)**2)+' ';}
+   return line(65,168,235,168,dim,3)+line(65,118,65,168,ink,4)+coil(65,bx-18,150)+box(bx-18,134,36,34)
+    +line(eqX,105,eqX,176,dim,1,'3 3')+label(100,90,'t=0: x = +A',ink,12)
+    +line(ax,70,ax,174,ink,1.4)+line(ax-4,ay,ax+gw+8,ay,ink,1.4)+label(ax+12,62,'А: vₓ(t) = −ωA sin ωt',blue,11)
+    +path(vPath,'none',blue,2.2)+circle(ax+gw*p,ay-44*vNorm,4.5,red,ink)
+    +line(bxG,70,bxG,byG+4,ink,1.4)+line(bxG-4,byG,bxG+gw+8,byG,ink,1.4)+label(bxG+12,62,'Б: Eп(t) ∝ cos² ωt',green,11)
+    +path(ePath,'none',green,2.2)+circle(bxG+gw*p,byG-88*epNorm,4.5,red,ink)
+    +label(135,236,'Энергия Eп(t) ≥ 0 колеблется с удвоенной частотой (период T/2)',green,13);
+  }
+  default:return floor(floorY)+circle(320,150,12,sand);
+ }
+}
+
+function stopStoryAnimation(){
+ if(storyAnimationRaf!==null)cancelAnimationFrame(storyAnimationRaf);
+ storyAnimationRaf=null;storyAnimationPrevious=null;
+}
+function paintStoryAnimation(){
+ const drawing=$('storyDrawing');
+ if(!drawing)return;
+ const entry=allStories()[storyAnimationIndex];
+ if(!entry)return;
+ const p=storyAnimationFrame/storyAnimationLast;
+ drawing.innerHTML=storySvg(entry.item[0],p);
+ const time=$('storyAnimationTime');
+ if(time)time.textContent='t = '+compact(p*3)+' с · '+storyAnimationFrame+' / '+storyAnimationLast;
+ const range=$('storyAnimationScrub');
+ if(range)range.value=storyAnimationFrame;
+ const prevBtn=$('storyAnimationPrev'),nextBtn=$('storyAnimationNext');
+ if(prevBtn)prevBtn.disabled=storyAnimationFrame===0;
+ if(nextBtn)nextBtn.disabled=storyAnimationFrame===storyAnimationLast;
+ const play=$('storyAnimationPlay');
+ if(play)play.textContent=storyAnimationRaf!==null?'Ⅱ Пауза':storyAnimationFrame===storyAnimationLast?'↻ Сначала':'▶ Пуск';
+}
+function seekStoryAnimation(frame){
+ stopStoryAnimation();
+ storyAnimationFrame=Math.max(0,Math.min(storyAnimationLast,Math.round(frame)));
+ paintStoryAnimation();
+}
+function tickStoryAnimation(now){
+ if(storyAnimationPrevious!==null){
+  storyAnimationFrame=Math.min(storyAnimationLast,storyAnimationFrame+Math.max(1,Math.round((now-storyAnimationPrevious)/45)));
+ }
+ storyAnimationPrevious=now;
+ paintStoryAnimation();
+ if(storyAnimationFrame>=storyAnimationLast){stopStoryAnimation();paintStoryAnimation();return}
+ storyAnimationRaf=requestAnimationFrame(tickStoryAnimation);
+}
+function toggleStoryAnimation(){
+ if(storyAnimationRaf!==null){stopStoryAnimation();paintStoryAnimation();return}
+ if(storyAnimationFrame>=storyAnimationLast)storyAnimationFrame=0;
+ storyAnimationPrevious=null;storyAnimationRaf=requestAnimationFrame(tickStoryAnimation);paintStoryAnimation();
+}
+
+function renderStoryPage(index){
+ const stories=allStories();
+ const viewer=$('storyViewer');
+ const entry=stories[index];
+ if(!entry||!viewer)return;
+ stopStoryAnimation();
+ storyAnimationIndex=index;storyAnimationFrame=0;
+ const [id,title,params,model,formula,trap]=entry.item;
+ viewer.hidden=false;
+ viewer.innerHTML=
+  '<div class="storyPageHead"><div><small>'+entry.group+'</small><h4>'+id+' · '+renderFormulaHtml(title)+'</h4></div><button type="button" id="closeStory">Закрыть</button></div>'+ 
+  '<div class="storyAnimation"><svg id="storyPic" viewBox="0 0 640 258" role="img" aria-label="'+title+'"><defs><pattern id="storyGrid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#abc0af"/></pattern></defs><rect width="640" height="258" fill="url(#storyGrid)"/><g id="storyDrawing"></g></svg><div class="storyAnimationControls"><input id="storyAnimationScrub" type="range" min="0" max="'+storyAnimationLast+'" value="0" aria-label="Положение анимации"><button type="button" id="storyAnimationPrev">←</button><button type="button" class="play" id="storyAnimationPlay">▶ Пуск</button><button type="button" id="storyAnimationNext">→</button><small id="storyAnimationTime" class="storyTime"></small></div></div>'+ 
+  '<p><strong>Параметры симуляции</strong><br>'+renderFormulaHtml(params)+'</p>'+ 
+  '<p><strong>Физическая модель</strong><br>'+renderFormulaHtml(model)+'</p>'+ 
+  (trap?'<p class="storyTrap"><strong>Главный подвох ЕГЭ</strong><br>'+renderFormulaHtml(trap)+'</p>':'')+
+  '<div class="eq">'+renderFormulaHtml(formula)+'</div>'+ 
+  '<div class="storyPageNav"><button type="button" id="previousStory" '+(index===0?'disabled':'')+'>← Предыдущий сюжет</button><small>Страница '+(index+1)+' из '+stories.length+'</small><button type="button" id="nextStory" '+(index===stories.length-1?'disabled':'')+'>Следующий сюжет →</button></div>';
+ $('closeStory').onclick=()=>{stopStoryAnimation();viewer.hidden=true};
+ $('previousStory').onclick=()=>renderStoryPage(index-1);
+ $('nextStory').onclick=()=>renderStoryPage(index+1);
+ $('storyAnimationPlay').onclick=toggleStoryAnimation;
+ $('storyAnimationPrev').onclick=()=>seekStoryAnimation(storyAnimationFrame-1);
+ $('storyAnimationNext').onclick=()=>seekStoryAnimation(storyAnimationFrame+1);
+ $('storyAnimationScrub').oninput=e=>seekStoryAnimation(Number(e.target.value));
+ paintStoryAnimation();
+ viewer.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+let storyFilter='all';
+function renderStoryFilters(){
+ const bar=$('storyFilters');
+ if(!bar)return;
+ const cat=activeCatalog();
+ const total=cat.reduce((acc,g)=>acc+g.items.length,0);
+ const opts=[['all','Все ('+total+')'],...cat.map((g,i)=>[String(i),g.group.split(' · ')[0]+' ('+g.items.length+')'])];
+ bar.innerHTML=opts.map(([val,txt])=>'<button type="button" data-filter="'+val+'" aria-pressed="'+(storyFilter===val)+'">'+txt+'</button>').join('');
+ bar.querySelectorAll('[data-filter]').forEach(btn=>{
+  btn.onclick=()=>{storyFilter=btn.dataset.filter;renderStoryFilters();renderStoryCatalog()};
+ });
+}
+function renderStoryCatalog(){
+ const target=$('storyGroups');
+ if(!target)return;
+ const cat=activeCatalog();
+ let index=0;
+ target.innerHTML=cat.map((group,gi)=>{
+  const cards=group.items.map(([id,title,params,model,formula])=>{
+   const current=index++;
+   return '<button type="button" class="storyCard" data-story-index="'+current+'"><b>'+id+'</b><strong>'+renderFormulaHtml(title)+'</strong><span>Параметры: '+renderFormulaHtml(params)+'</span><span>'+renderFormulaHtml(model)+'</span><em>'+renderFormulaHtml(formula)+'</em></button>';
+  }).join('');
+  if(storyFilter!=='all'&&Number(storyFilter)!==gi)return '';
+  return '<section class="storyGroup"><h4>'+group.group+'</h4><div class="storyCards">'+cards+'</div></section>';
+ }).join('');
+ target.querySelectorAll('[data-story-index]').forEach(button=>{
+  button.onclick=()=>renderStoryPage(Number(button.dataset.storyIndex));
+ });
+}
+
+const fluidCommunicatingGuide=[
+ ['ρ₁ и ρ₂ — плотности двух несмешивающихся жидкостей в левом и правом коленах.','Пунктирная линия показывает границу раздела и уровень равенства давлений p₁ = p₂.'],
+ ['p = ρgh|Гидростатическое давление определяется плотностью жидкости и высотой столба.','p₁ = p₂|На одном горизонтальном уровне в однородной жидкости давление одинаково.','ρ₁gh₁ = ρ₂gh₂|Высоты столбов над границей раздела обратно пропорциональны плотностям жидкостей.'],
+ [['h1','h₁','м','Высота столба жидкости 1.'],['h2','h₂','м','Высота столба жидкости 2.'],['pressure','p','Па','Давление на уровне равенства.']]
+];
+function activeGuide(){return chapter===9&&fluidMode==='communicating'?fluidCommunicatingGuide:guides[chapter]}
+function controlsForChapter(){
+ const container=$('settings');container.replaceChildren();
+ if(chapter===9){
+  const modebar=document.createElement('div');modebar.className='modebar';
+  modebar.innerHTML='<button type="button" id="fluidBuoyancy">Плавание и сила Архимеда</button><button type="button" id="fluidCommunicating">Сообщающиеся сосуды</button>';
+  container.append(modebar);
+  const b1=$('fluidBuoyancy'),b2=$('fluidCommunicating');
+  b1.setAttribute('aria-pressed',String(fluidMode==='buoyancy'));b2.setAttribute('aria-pressed',String(fluidMode==='communicating'));
+  b1.onclick=()=>{fluidMode='buoyancy';controlsForChapter();renderGuide();paint()};
+  b2.onclick=()=>{fluidMode='communicating';controlsForChapter();renderGuide();paint()};
+ }
+ let definitions=settings[chapter];
+ if(chapter===9)definitions=fluidMode==='communicating'?[settings[9][1],settings[9][2]]:[settings[9][0]];
+ for(const [key,name,unit,initial,min,max,step] of definitions){
+  const id='param-'+key,wrapper=document.createElement('div');
+  wrapper.className='param';
+  wrapper.innerHTML='<label for="'+id+'">'+name+(unit?' ('+unit+')':'')+'</label><input id="'+id+'" type="number" step="any" min="'+min+'" max="'+max+'"><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" aria-label="'+name+'"><small>'+min+' — '+max+(unit?' '+unit:'')+'</small>';
+  container.append(wrapper);
+  const [number,slider]=wrapper.querySelectorAll('input');
+  number.value=slider.value=params[chapter][key];
+  function update(source){
+   const value=source.valueAsNumber;
+   if(!Number.isFinite(value)||value<min||value>max)return;
+   params[chapter][key]=value;
+   if(source===number)slider.value=value;else number.value=value;
+   if(chapter===9)floatSolution();
+   preparePlots();paint();
+  }
+  number.oninput=()=>update(number);slider.oninput=()=>update(slider);
+  number.onblur=()=>{number.value=params[chapter][key]};
+ }
+}
+let plots=[];
+function renderGuide(){
+ const [vectors,formulas]=activeGuide();
+ $('vectors').innerHTML=vectors.map(v=>'<li>'+renderFormulaHtml(v)+'</li>').join('');
+ $('formulas').innerHTML=formulas.map(s=>{const [f,note]=s.split('|');return '<div><dt>'+renderFormulaHtml(f)+'</dt><dd>'+renderFormulaHtml(note)+'</dd></div>'}).join('');
+ preparePlots();
+}
+const valueFormat=new Intl.NumberFormat('ru',{maximumSignificantDigits:3});
+const compact=n=>Math.abs(n)<1e-10?'0':valueFormat.format(n);
+function addEnergyPlot(area,samples,{title,potential,kinetic,omega,formulas,maximum}){
+ const end=samples.at(-1).t,left=70,right=320,top=39,bottom=121;
+ const X=t=>left+(right-left)*t/end,Y=e=>bottom-(bottom-top)*e/maximum;
+ const curve=key=>path(samples.map((q,i)=>(i?'L':'M')+X(q.t)+' '+Y(q[key])).join(' '),'none',key===potential?green:blue,2.4);
+ const outlines=[];
+ for(let i=0;i*pi/(2*omega)<=end;i++){
+  const t=i*pi/(2*omega),isTurning=i%2===0;
+  outlines.push(circle(X(t),top,3,'white',isTurning?green:blue),circle(X(t),bottom,3,'white',isTurning?blue:green));
+ }
+ const fig=document.createElement('figure');fig.className='energies';
+ fig.innerHTML='<h4>'+title+'</h4><div class="energyLegend"><span>━ Потенциальная</span><span>┄ Кинетическая</span></div>'+
+ '<svg viewBox="0 0 365 157" role="img" aria-label="Обмен энергией. '+title+'">'+
+ line(left,top,right,top,dim,1,'4 4')+line(left,top,left,bottom,dim,1)+line(left,bottom,right,bottom,dim,1)+
+ label(8,21,'E, Дж',ink,13)+label(6,top+4,compact(maximum),ink,12)+label(45,bottom+4,'0',ink,12)+label(left-4,145,'0')+label(right-9,145,'2 с')+
+ curve(potential)+'<g stroke-dasharray="5 3">'+curve(kinetic)+'</g>'+outlines.join('')+
+ '<circle class="U" r="4.3" fill="'+green+'"/><circle class="K" r="4.3" fill="'+blue+'"/></svg>'+
+ '<output class="uValue"></output><br><output class="kValue"></output>'+
+ '<figcaption>Кружки отмечают экстремумы. В крайних положениях Eп максимальна, Eк = 0. В положении равновесия Eп = 0, Eк максимальна.</figcaption>'+
+ '<dl><div><dt>'+renderFormulaHtml(formulas[0])+'</dt><dd>'+renderFormulaHtml(formulas[1])+'</dd></div><div><dt>'+renderFormulaHtml(formulas[2])+'</dt><dd>'+renderFormulaHtml(formulas[3])+'</dd></div><div><dt>'+renderFormulaHtml(formulas[4])+'</dt><dd>Максимум каждой энергии — '+compact(maximum)+' Дж, минимум — 0 Дж. Сумма Eп + Eк постоянна.</dd></div></dl>';
+ area.append(fig);
+ for(const [key,marker,output,name] of [[potential,'.U','.uValue','Eп'],[kinetic,'.K','.kValue','Eк']]){
+  plots.push({key,marker:fig.querySelector(marker),out:fig.querySelector(output),unit:'Дж',name,X,Y});
+ }
+}
+const energyNotes = [
+ [['Энергия тележки','Eк = mvₓ²/2; Eп = 0','За нулевой уровень принята горизонтальная дорожка. При разгоне кинетическая энергия растёт пропорционально квадрату скорости.']],
+ [['Бросок под углом','Eп = mgy; Eк = m(vₓ² + vᵧ²)/2','Во время полёта сумма энергий постоянна. В вершине горизонтальная скорость сохраняется.']],
+ [['Движение по окружности','Eк = mv²/2; Eп = 0','Окружность лежит в горизонтальной плоскости, принятой за нулевой уровень. Центростремительная сила перпендикулярна скорости и не совершает работы.']],
+ [['Работа силы тяги','Eк = mv²/2 = Fx; Eп = 0','Ящик стартует из покоя на гладком столе. Работа тяги целиком переходит в кинетическую энергию. Высота ящика постоянна.']],
+ [['Спуск по склону','Eп = −mgs sin α; Eк = mv²/2','Нулевая высота соответствует старту, s — путь вниз по склону. При скольжении механическая энергия уменьшается на μNs. После остановки обе энергии постоянны.']],
+ [['Энергия двух грузов','Eп = (m₁ − m₂)gs₂; Eк = (m₁ + m₂)(at)²/2','Отсчёт потенциальной энергии пары начинается с нуля. Когда правый груз смещается вниз на s₂, левый поднимается на столько же. Потеря потенциальной энергии пары равна приросту кинетической.']],
+ [['Сцепление тележек','До удара Eк = m₁v₁²/2; после Eк = (m₁ + m₂)u²/2','Показана энергия двух тележек. За нуль высоты принята дорожка. При сцеплении кинетическая энергия скачком уменьшается: часть энергии переходит во внутреннюю.']],
+ [['Энергия шайбы в петле','Eп = mgh; Eк = mv²/2 = mg(h₀ − h)','Нулевой уровень проходит через нижнюю точку. Без трения сумма энергий постоянна. В вершине петли шайба сохраняет скорость.']],
+ [['Энергия неподвижного рычага','Eк = 0; ΔEп = 0','Рычаг в равновесии, точки приложения сил неподвижны. Нагрузки растут, но работы не совершают. Нулевая потенциальная энергия выбрана для исходного положения рычага; обе линии совпадают на нуле.']],
+ [['Энергия всплывающего бруска','Eп = mg(y − y₀); Eк = mvᵧ²/2','Нуль высоты выбран в начальном положении центра бруска. Показаны энергия его движения и гравитационная энергия. При всплытии сила Архимеда совершает положительную работу, а сопротивление воды рассеивает энергию.']],
+ [],
+ [['Тележки и пружина','Eп = kx²/2; Eк = Mv²/2','До удара движется только первая тележка (M = m₁), пружина свободна. При сцеплении часть энергии теряется для механического движения. Затем M = m₁ + m₂, а сумма кинетической и упругой энергий постоянна.']]
+];
+energyNotes.push([['Свободное падение','Eп = mgy; Eк = mvᵧ²/2','При падении из покоя начальная потенциальная энергия переходит в кинетическую. Нулевой уровень высоты — земля.']]);
+function energyState(n,p){
+ const q=state(n,p),{m,b,k}=params[n],g=gravity;
+ let U=0,K=0;
+ switch(n){
+ case 0:case 2:case 3: K=m*q.v*q.v/2;break;
+ case 1: U=m*g*q.y;K=m*(q.vx*q.vx+q.vy*q.vy)/2;break;
+ case 12: U=m*g*q.y;K=m*q.vy*q.vy/2;break;
+ case 4: U=-m*g*q.x*Math.sin(q.rad);K=m*q.v*q.v/2;break;
+ case 5: U=(m-b)*g*q.x;K=(m+b)*(q.a*q.t)**2/2;break;
+ case 6:case 11:
+  K=(q.contact?m+b:m)*q.v*q.v/2;
+  if(n===11&&q.contact)U=k*q.x*q.x/2;break;
+ case 7: U=q.E;K=m*q.v*q.v/2;break;
+ case 8: break;
+ case 9: if(fluidMode==='communicating'){U=0;K=0}else{U=m*g*(q.y-floatPath[0][0]);K=m*q.v*q.v/2}break;
+ }
+ return Object.assign(q,{U,K});
+}
+function energySamples(n,samples){
+ const last=samples.at(-1),end=last.t;
+ const events=n===6||n===11?[1.5/last.v0]:[];
+ const extra=[];
+ for(const t of events){
+  // Separate the two one-sided limits even if the impact ends the simulation.
+  const before=energyState(n,Math.max(0,(t-1e-10)/end));
+  const after=energyState(n,Math.min(1,(t+1e-10)/end));
+  before.t=after.t=t;extra.push(before,after);
+ }
+ let turning=[];
+ if(n===1)turning=[last.T/(2*end)];
+ if(n===7)turning=[splitTime,splitTime+(1-splitTime)/2];
+ if(n===11)turning=[(1.5/last.v0+pi/(2*last.w))/end];
+ return samples.filter(q=>!events.some(t=>Math.abs(q.t-t)<1e-12))
+  .concat(extra,turning.map(f=>energyState(n,f))).sort((a,b)=>a.t-b.t);
+}
+function experimentEnergy(area,n,samples){
+ const rows=n===9?floatPath.map((_,i)=>energyState(n,i/(floatPath.length-1))):energySamples(n,samples),end=samples.at(-1).t;
+ energyNotes[n].forEach(([title,formula,note])=>{
+  const keys=['U','K'];
+  const ranges=keys.map(key=>{const values=rows.map(q=>q[key]);return [Math.min(...values),Math.max(...values)]});
+  const low=Math.min(0,...ranges.map(v=>v[0])),peak=Math.max(0,...ranges.map(v=>v[1])),high=peak===low?low+1:peak;
+  const X=t=>68+244*t/end,Y=e=>125-84*(e-low)/(high-low);
+  const curves=keys.map((key,i)=>{
+   const d=rows.map((q,j)=>(j?'L':'M')+X(q.t)+' '+Y(q[key])).join(' ');
+   return '<g'+(i?' stroke-dasharray="5 3"':'')+'>'+path(d,'none',i?blue:green,i?2.3:3.3)+'</g>';
+  }).join('');
+  const fig=document.createElement('figure');fig.className='energies';
+  fig.innerHTML='<h4>'+title+'</h4><div class="energyLegend"><span>━ Потенциальная</span><span>┄ Кинетическая</span></div>'+
+   '<svg viewBox="0 0 365 162" role="img" aria-label="'+title+' в зависимости от времени">'+
+   line(68,36,68,125,dim,1.3)+line(68,Y(0),319,Y(0),dim,1.3)+label(8,21,'E, Дж',ink,13)+
+   label(4,Y(high)+4,compact(high),ink,12)+label(4,Y(low)+4,compact(low),ink,12)+
+   label(65,148,'0',dim,12)+label(282,148,compact(end)+' с',dim,12)+curves+
+   '<circle class="U" r="5" fill="white" stroke="'+green+'" stroke-width="2"/><circle class="K" r="3" fill="'+blue+'"/></svg>'+
+   '<output class="uValue"></output><br><output class="kValue"></output><figcaption>'+renderFormulaHtml(note)+'</figcaption><dl><div><dt>'+renderFormulaHtml(formula)+'</dt></div></dl>'+
+   ranges.map(([lo,hi],i)=>'<small style="display:block;text-transform:none;letter-spacing:0">'+(i?'Eк':'Eп')+' · мин. '+compact(lo)+' Дж · макс. '+compact(hi)+' Дж</small>').join('');
+  area.append(fig);
+  keys.forEach((key,i)=>plots.push({key,unit:'Дж',name:i?'Eк':'Eп',X,Y,marker:fig.querySelector(i?'.K':'.U'),out:fig.querySelector(i?'.kValue':'.uValue')}));
+ });
+}
+
+function preparePlots(){
+ const graphArea=$('plots');graphArea.replaceChildren();plots=[];
+ const samples=Array.from({length:181},(_,i)=>energyState(chapter,i/180)),end=samples.at(-1).t;
+ for(const [key,name,unit,caption] of activeGuide()[2]){
+  const vals=samples.map(q=>q[key]);
+  let low=Math.min(0,...vals),high=Math.max(0,...vals);if(high===low)high=low+1;
+  const left=65,width=248,bottom=129,height=87;
+  const X=t=>left+width*t/end,Y=v=>bottom-(v-low)/(high-low)*height;
+  let points='M'+X(0)+' '+Y(vals[0]);
+  for(let i=1;i<samples.length;i++){
+   if((chapter===6||chapter===11)&&key==='v'&&!samples[i-1].contact&&samples[i].contact){
+    const time=1.5/samples[i].v0,xx=X(time);
+    points+=' H'+xx+' V'+Y(samples[i].u);
+   }
+   points+=' L'+X(samples[i].t)+' '+Y(vals[i]);
+  }
+  const fig=document.createElement('figure');
+  fig.innerHTML='<h4>'+name+'(t)</h4><svg viewBox="0 0 365 171" role="img" aria-label="'+name+' от времени">'+
+   line(left,34,left,bottom,dim,1.3)+line(left,Y(0),327,Y(0),dim,1.3)+
+   label(left,21,name+', '+unit,ink,14)+label(317,158,'t, с',ink,13)+label(left-6,151,'0',dim,12)+label(281,151,compact(end),dim,12)+
+   label(5,Y(high)+4,compact(high),dim,12)+label(5,Y(low)+3,compact(low),dim,12)+
+   (chapter===0&&key==='v'?'<path class="velocityArea" fill="'+green+'" opacity=".22" stroke="none"/>':'')+
+   path(points,'none',green,2.4)+'<circle class="marker" r="4.3" fill="'+red+'"/></svg><output></output><figcaption>'+caption+'</figcaption>';
+  graphArea.append(fig);plots.push({marker:fig.querySelector('.marker'),area:fig.querySelector('.velocityArea'),out:fig.querySelector('output'),X,Y,key,unit,name});
+ }
+
+ if(chapter===10){
+  const {bob}=params[10];
+  addEnergyPlot(graphArea,samples,{title:'Энергия математического маятника',potential:'stringU',kinetic:'stringK',omega:Math.sqrt(gravity),maximum:samples[0].stringU,
+   formulas:['Eп = mgℓ(1 − cos θ) ≈ mgℓθ²/2','Нуль энергии — нижняя точка. График построен в приближении малых углов; θ и начальный угол α выражены в радианах.',
+    'Eк = mv²/2 = mℓ²(dθ/dt)²/2','Скорость вдоль дуги равна ℓ · |dθ/dt|. Длина нити ℓ = 1 м, масса груза m = '+compact(bob)+' кг.',
+    'Eмакс ≈ mgℓα²/2; Eмин = 0']});
+ }else if(chapter===13){
+  const {m}=params[13];
+  addEnergyPlot(graphArea,samples,{title:'Энергия пружинного маятника',potential:'springU',kinetic:'springK',omega:Math.sqrt(50/m),maximum:samples[0].springU,
+   formulas:['Eп = kx²/2','Смещение x отсчитывается от равновесия. При растяжении и сжатии на одинаковую длину энергия одинакова.',
+    'Eк = mv²/2','v — скорость груза на пружине, m = '+compact(m)+' кг. Жёсткость k = 50 Н/м, амплитуда A = 0,04 м.',
+    'Eмакс = kA²/2 = mv²макс/2; Eмин = 0']});
+ }else if(chapter===9&&fluidMode==='communicating'){}else experimentEnergy(graphArea,chapter,samples);
+
+}
+function markPlots(q){
+ for(const plot of plots){
+  const {marker,area,out,X,Y,key,unit,name}=plot;
+  marker.setAttribute('cx',X(q.t));marker.setAttribute('cy',Y(q[key]));
+  if(area&&chapter===0&&key==='v'){
+   const totalTime=state(0,1).t,currentTime=Math.max(0,Math.min(totalTime,q.t)),points=[];
+   for(let i=0;i<=48;i++){
+    const t=currentTime*i/48,velocity=params[0].v+params[0].a*t;
+    points.push((i===0?'M':'L')+X(t)+' '+Y(velocity));
+   }
+   const zeroY=Y(0);area.setAttribute('d',points.join(' ')+' L'+X(currentTime)+' '+zeroY+' L'+X(0)+' '+zeroY+' Z');
+  }
+  out.textContent=name+' = '+compact(q[key])+' '+unit+'   ·   t = '+compact(q.t)+' с';
+ }
+}
+const last=720,duration=12000;
+let chapter=0,frame=0,position=0,raf=null,previous=null;
+let fluidMode='buoyancy';
+const saved=[],answers=[];
+const sceneNames=['Разгон тележки','Падение и бросок','Один оборот','Разгон под действием силы','Скольжение по склону','Движение связанных грузов','Сцепление тележек','Спуск и оборот в петле','Плавное нагружение рычага','Всплытие бруска','Колебания двух маятников','Сцепление и сжатие пружины'];
+function button(text,handler){let b=document.createElement('button');b.textContent=text;b.onclick=handler;return b}
+let slideMode=false;
+lessons[1][0]=['Бросок под углом','Бросок под углом'];
+lessons.push([['Свободное падение','Свободное падение из покоя'],['Какова скорость шара через 0,5 с после отпускания?','0,5 м/с вниз','5 м/с вниз','10 м/с вверх','1','Модуль скорости равен gt = 10 · 0,5 = 5 м/с.']]);
+sceneNames[1]='Бросок под углом';sceneNames.push('Свободное падение');
+const springQuiz=lessons[10].at(-1);
+lessons[10]=[['Математический маятник','Колебания груза на нити'],['Как изменится период малых колебаний, если увеличить массу груза вдвое?','Удвоится','Останется прежним','Уменьшится вдвое','1','Период T = 2π√(ℓ/g) зависит от длины нити и ускорения свободного падения.']];
+lessons.push([['Пружинный маятник','Колебания груза на пружине'],springQuiz]);
+sceneNames[10]='Математический маятник';sceneNames.push('Пружинный маятник');
+const STORY_CHAPTER=14,KIM16_CHAPTER=15;
+const isStoryChapter=i=>i===STORY_CHAPTER||i===KIM16_CHAPTER;
+const chapterOrder=[0,12,1,2,3,4,5,6,7,8,9,10,13,11,STORY_CHAPTER,KIM16_CHAPTER];
+const slidePositions=Array(lessons.length).fill(0);
+function vectorLesson(n){
+ const {m,b,F,v,R,alpha=0,d,mu}=params[n],g=gravity,a=alpha*pi/180,c=Math.cos(a),s=Math.sin(a);
+ const slides=[];
+ const step=(title,text,formula,layer,newScene=false)=>slides.push({title,text,formula,layer,newScene});
+ const axis=(x,y,dx,dy,name)=>arrow(x,y,dx,dy,name,dim);
+ const dash=(x,y,X,Y)=>line(x,y,X,Y,dim,1.5,'5 4');
+ const V=(x,y,dx,dy,name,color,lx,ly)=>Math.hypot(dx,dy)<.005?'':arrow(x,y,dx,dy,name,color,lx,ly);
+ const value=x=>compact(Math.abs(x)<1e-10?0:x);
+ if(n===4){
+  const W=m*g,along=W*s,normal=W*c,friction=mu*normal,net=along-friction;
+  const acc=g*(s-mu*c),critical=Math.atan(mu)*180/pi,eps=1e-10;
+  const x=296,y=118,L=78,parallel=[L*s*c,L*s*s],inward=[-L*c*s,L*c*c];
+  const px=x-15*s,py=y+15*c,side=Math.min(175,88/Math.max(.01,s));
+  const topX=px-side*c,topY=py-side*s,footX=px+side*c,footY=py+side*s;
+  const base=line(topX,topY,footX,footY,ink,3)+'<g transform="translate('+x+' '+y+') rotate('+alpha+')">'+box(-23,-15,46,30)+'</g>'+circle(x,y,3,ink);
+  const slopeAngle=(alpha===0?'':path('M'+(footX-35)+' '+footY+' A35 35 0 0 1 '+(footX-35*c)+' '+(footY-35*s),'none',blue))+
+   dash(footX-102,footY,footX,footY)+label(footX-88,footY+20,'α = '+value(alpha)+'°',blue,14);
+  const axes=axis(482,113,60*c,60*s,'x')+axis(482,113,60*s,-60*c,'n');
+  const weight=V(x,y,0,L,'mg',red,x+8,y+L+17);
+  const tang=V(x,y,...parallel,'F∥',green,x+parallel[0]+8,y+parallel[1]-3);
+  const perp=V(x,y,...inward,'F⊥','#79558b',x+inward[0]-37,y+inward[1]+13);
+  const support=V(x,y,-inward[0],-inward[1],'N',blue,x-inward[0]+8,y-inward[1]-3);
+  const drag=V(x,y,-mu*L*c*c,-mu*L*c*s,'Fтр',ink,x-mu*L*c*c-44,y-mu*L*c*s-4);
+  const downNormal=(cx,cy,r)=>alpha===0?'':path('M'+cx+' '+(cy+r)+' A'+r+' '+r+' 0 0 1 '+(cx-r*s)+' '+(cy+r*c),'none',blue,1.8);
+  step('Отмечаем угол склона','Угол α измеряется от горизонтали до поверхности. Брусок уже скользит вниз с начальной скоростью 1 м/с.','α = '+value(alpha)+'°;   v₀ = 1 м/с',base+slopeAngle);
+  step('Поворачиваем оси','Выбираем ось x вдоль движения, а ось n по нормали наружу. При контакте с прямым склоном брусок не перемещается поперёк него.','x ⊥ n;   aₙ = 0',axes);
+  step('Проводим вертикаль','Из центра бруска строим силу тяжести строго вниз. Её модуль зависит от массы, а направление сохраняется при повороте склона.','Fтяж = mg = '+value(m)+' · '+g+' = '+value(W)+' Н',weight);
+  step('Переносим угол α','Нормаль внутрь склона перпендикулярна поверхности. Вертикаль перпендикулярна горизонтали. Поворот обеих сторон угла на 90° сохраняет угол: между тяжестью и внутренней нормалью тоже α.','∠(mg, −n) = α = '+value(alpha)+'°',dash(x,y,x-88*s,y+88*c)+downNormal(x,y,43));
+  const ox=320,oy=37,H=157,bx=ox,by=oy+H,ax=ox-H*s*c,ay=oy+H*c*c;
+  // O–B is the hypotenuse; A is the foot of the perpendicular on the inward normal.
+  const triangle=path('M'+ox+' '+oy+' L'+ax+' '+ay+' L'+bx+' '+by+' Z','#e0ebe0',dim,1.5)+
+   V(ox,oy,0,H,'mg',red,bx+10,by-9)+downNormal(ox,oy,53)+
+   (alpha>=10?label(ox-65*Math.sin(a/2)-5,oy+65*Math.cos(a/2),'α',blue):'')+
+   label(ox+8,oy,'O')+label(bx+8,by+16,'B')+(H*s>12?label(ax-21,ay+3,'A'):'')+
+   (Math.min(H*s,H*c)>15?path('M'+(ax+9*s)+' '+(ay-9*c)+' l'+(9*c)+' '+(9*s)+' l'+(-9*s)+' '+(9*c),'none',dim,1.5):'');
+  step('Строим треугольник сил',alpha===0?'При α = 0° точки A и B совпадают. Вся тяжесть направлена по внутренней нормали. Увеличьте угол, чтобы раскрыть треугольник.':'Увеличим построение. OB — сила тяжести. Из её конца B опускаем перпендикуляр на внутреннюю нормаль OA. Вершина прямого угла — A, гипотенуза — OB.','OB = mg = '+value(W)+' Н;   OA ⊥ AB',triangle,true);
+  step('Синус даёт катет вдоль склона','Смотрим из вершины O. Зелёный катет AB лежит напротив угла α и параллелен склону. Синус — отношение противолежащего катета к гипотенузе. Умножаем обе стороны на mg.','sin α = AB/OB   ⇒   AB = mg sin α = '+value(W)+' · '+value(s)+' ≈ '+value(along)+' Н',V(ax,ay,bx-ax,by-ay,'AB',green,(ax+bx)/2-12,(ay+by)/2+22));
+  step('Косинус даёт катет по нормали','Фиолетовый катет OA прилежит к углу α. Косинус — отношение прилежащего катета к гипотенузе. При малом наклоне длина OA почти равна mg.','cos α = OA/OB   ⇒   OA = mg cos α = '+value(W)+' · '+value(c)+' ≈ '+value(normal)+' Н',V(ox,oy,ax-ox,ay-oy,'OA','#79558b',(ox+ax)/2-39,(oy+ay)/2));
+  step('Возвращаем составляющие к бруску','Переносим зелёный катет параллельно самому себе в начало красной стрелки. Зелёная и фиолетовая стрелки — две составляющие одной силы тяжести. Пунктиры замыкают параллелограмм.','Fтяж,x = +mg sin α;   Fтяж,n = −mg cos α',base+axes+weight+tang+perp+dash(x+parallel[0],y+parallel[1],x,y+L)+dash(x+inward[0],y+inward[1],x,y+L),true);
+  step('Записываем баланс по нормали','Оставим на схеме только нормальные составляющие. Опора действует наружу, тяжесть прижимает брусок внутрь. Ускорение по n равно нулю, поэтому модули этих стрелок равны.','ΣFₙ = maₙ   ⇒   N − mg cos α = 0   ⇒   N = '+value(normal)+' Н',base+axes+perp+support,true);
+  step('Определяем направление трения','Поверхность неподвижна, брусок скользит по ней вниз. Трение скольжения действует на брусок вверх. Его модуль пропорционален нормальной реакции; при μ = 0 стрелка трения исчезает.','Fтр = μN = '+value(mu)+' · '+value(normal)+' ≈ '+value(friction)+' Н',base+axes+support+drag,true);
+  step('Складываем проекции на x','Вдоль положительной оси действует составляющая тяжести. Трение направлено против неё, поэтому входит со знаком минус. У нормальной реакции проекция на x нулевая.','ΣFₓ = mg sin α − Fтр = '+value(along)+' − '+value(friction)+' ≈ '+value(net)+' Н',base+axes+tang+drag,true);
+  step('Выводим формулу ускорения','По второму закону Ньютона сумма проекций равна maₓ. Подставляем Fтр = μmg cos α, выносим mg за скобки и делим обе части на m. Масса сокращается.','maₓ = mg sin α − μmg cos α   ⇒   maₓ = mg(sin α − μ cos α)   ⇒   aₓ = g(sin α − μ cos α)',base+axes+V(x,y,L*(s-mu*c)*c,L*(s-mu*c)*s,'ΣF',blue),true);
+  const motionText=acc>eps?'Скорость и ускорение направлены вниз: брусок разгоняется.':acc< -eps?'Скорость пока направлена вниз, ускорение — вверх: брусок замедляется. После остановки в этой модели его удержит трение покоя.':'Силы вдоль склона уравновешены. Ускорение равно нулю, и начальная скорость сохраняется.';
+  step('Сравниваем скорость и ускорение',motionText+' Стрелки начинаются на бруске; у скорости и ускорения разные единицы и масштабы.','aₓ = '+g+' · ('+value(s)+' − '+value(mu)+' · '+value(c)+') ≈ '+value(acc)+' м/с²',base+axes+V(x+8*s,y-8*c,63*c,63*s,'v',green)+V(x-6*s,y+6*c,7*acc*c,7*acc*s,'a',blue),true);
+  const threshold=()=>{const length=104,theta=Math.atan(mu),baseY=169;
+   const wedge=(left,angle,name)=>{const end=left+length*Math.cos(angle),high=baseY-length*Math.sin(angle);return path('M'+left+' '+baseY+' V'+high+' L'+end+' '+baseY+' Z','#d8e6d9',dim,2)+label(left-8,207,name,ink,14)};
+   return wedge(114,a,'Задано: '+value(alpha)+'°')+wedge(388,theta,'Граница: '+value(critical)+'°')};
+  step('Находим границу между разгоном и торможением','При aₓ = 0 получаем sin α = μ cos α. Делим на cos α (для выбранных углов он положителен). Если tan α больше μ, брусок разгоняется вниз; если меньше — тормозит. Критерий относится к бруску, который уже скользит вниз.','tan α = sin α / cos α = '+value(s/c)+';   μ = '+value(mu)+';   αкр = arctan μ ≈ '+value(critical)+'°',threshold(),true);
+ }else if(n===12){
+  const x=301,y=70,h=params[n].height,T=Math.sqrt(2*h/g);
+  const base=(cy)=>floor(198)+axis(210,192,0,-151,'y')+dash(x,y,x,190)+circle(x,cy,8);
+  step('Отпускаем шар','Начало отсчёта высоты находится на земле. В момент отпускания шар покоится.','y₀ = '+value(h)+' м; v₀ = 0',base(y));
+  step('Ускорение при отпускании','Стрелка из центра шара направлена вниз даже в момент, когда скорость ещё нулевая.','gᵧ = −10 м/с²',V(x,y,0,45,'g',blue));
+  step('Скорость в полёте','Покажем скорость через половину времени падения. За это время шар прошёл четверть исходной высоты.','t = '+value(T/2)+' с; vᵧ = '+value(-g*T/2)+' м/с',base(100)+V(x,100,0,35,'v',green),true);
+  step('Перед касанием земли','Скорость достигает максимального модуля прямо перед контактом.','|v| = √(2gh₀) = '+value(g*T)+' м/с',base(190)+V(x,190,0,55,'v',green),true);
+ }else if(n===1){
+  const x=240,y=168,L=109,X=L*c,Y=-L*s;
+  step('Выбираем систему координат','Начало координат — в точке броска. Угол α отсчитывается от горизонтали.','α = '+value(alpha)+'°',axis(x-65,y,270,0,'x')+axis(x,y+47,0,-169,'y')+circle(x,y,8));
+  step('Рисуем начальную скорость','Стрелка направлена под выбранным углом вверх и вправо.','v₀ = '+value(v)+' м/с',V(x,y,X,Y,'v₀',green));
+  step('Строим прямоугольник','Из конца скорости опускаем перпендикуляры на оси. Их основания задают концы составляющих.','v₀² = v₀ₓ² + v₀ᵧ²',dash(x+X,y+Y,x+X,y)+dash(x+X,y+Y,x,y+Y));
+  step('Горизонтальная составляющая','Сопротивление воздуха отсутствует. По горизонтали скорость сохраняется.','v₀ₓ = v₀ cos α = '+value(v*c)+' м/с',V(x,y,X,0,'v₀ₓ',blue,x+X+5,y+20));
+  step('Вертикальная составляющая','Начальная вертикальная проекция положительна. Ускорение свободного падения направлено вниз и уменьшает эту проекцию.','vᵧ(t) = '+value(v*s)+' − 10t  (м/с)',V(x,y,0,Y,'v₀ᵧ','#79558b',x-45,y+Y)+V(x,y,0,57,'g',red,x+10,y+56));
+ }else if(n===0||n===3){
+  const x=260,y=136;
+  step('Задаём оси','Выбираем направление вправо положительным. Центр тела служит началом стрелок.','+x →',floor(157)+box(x-24,y-21,48,42)+axis(x,y,159,0,'x')+axis(x,y,0,-102,'y'));
+  if(n===0){
+   step('Начальная скорость','Вектор скорости тележки лежит на оси x. Его вертикальная проекция равна нулю.','v₀ₓ = '+value(v)+' м/с;   v₀ᵧ = 0',V(x,y,12*v,0,'v₀',green));
+   step('Приращение скорости','За одну секунду скорость изменяется на aₓ · 1 с. Откладываем приращение от конца начальной стрелки.','Δvₓ = '+value(params[0].a)+' м/с',V(x+12*v,y,12*params[0].a,0,'Δv',blue,x+12*(v+params[0].a)+6,y+17));
+   step('Суммарная скорость','Стрелка из центра тележки показывает её скорость через одну секунду.','vₓ(1 с) = v₀ₓ + Δvₓ = '+value(v+params[0].a)+' м/с',floor(157)+box(x-24,y-21,48,42)+V(x,y,12*(v+params[0].a),0,'v',green),true);
+  }else{
+   const fs=78/Math.max(m*g,F,1);
+   step('Сила тяжести','Тяжесть направлена против оси y. По горизонтали её проекция равна нулю.','Fтяж,y = −mg = '+value(-m*g)+' Н',V(x,y,0,fs*m*g,'mg',red));
+   step('Реакция опоры','Ящик не ускоряется по вертикали. Реакция опоры и тяжесть имеют противоположные проекции.','N − mg = 0;   N = '+value(m*g)+' Н',V(x,y+21,0,-fs*m*g,'N',blue,x-19,y+15-fs*m*g));
+   step('Сила тяги','На гладком столе единственная горизонтальная сила — тяга.','ΣFₓ = F;   aₓ = F/m = '+value(F/m)+' м/с²',V(x+24,y,F*fs,0,'F',green));
+  }
+ }else if(n===2||n===7){
+  const loop=n===7,geometry=loop?loopDrawing(R):null,phi=pi/4,cx=270,cy=loop?geometry.centerY:137,r=loop?geometry.radius:80,x=loop?cx:cx+r*Math.cos(phi),y=loop?cy-r:cy-r*Math.sin(phi);
+  step('Радиус и центр','Рассмотрим тело в отмеченной точке. Радиальная ось направлена от тела к центру O.',(loop?'Верхняя точка петли · ':'')+'R = '+value(R)+' м',circle(cx,cy,r,'none',dim)+dash(cx,cy,x,y)+label(cx-21,cy+18,'O')+circle(cx,cy,loop?1.8:3,ink)+circle(x,y,loop?geometry.marker:8));
+  const dx=loop?-65:-45,dy=loop?0:-45;
+  step('Скорость по касательной','Скорость направлена по касательной. Её радиальная проекция равна нулю.','vᵣ = 0',V(x,y,dx,dy,'v',green));
+  if(!loop){
+   step('Проекции скорости','В этой точке скорость направлена вверх и влево. Положительные направления декартовых осей — вправо и вверх.','vₓ = −v/√2;   vᵧ = +v/√2',dash(x+dx,y+dy,x+dx,y)+dash(x+dx,y+dy,x,y+dy)+V(x,y,dx,0,'vₓ',blue,x+dx-20,y+15)+V(x,y,0,dy,'vᵧ','#79558b'));
+   step('Ускорение к центру','Скорость поворачивается; ускорение перпендикулярно касательной.','aᵣ = v²/R = '+value(v*v/R)+' м/с²',V(x,y,-42,42,'a',red));
+  }else{
+   step('Проекция тяжести','В верхней точке тяжесть направлена вниз, к центру. Её радиальная проекция положительна.','Fтяж,r = +mg = '+value(m*g)+' Н',V(x,y,0,Math.min(54,r),'mg',red));
+   step('Условие контакта','Для старта с высоты 2,5R скорость вверху пороговая. Тяжесть одна обеспечивает ускорение; стрелка реакции в этой точке имеет нулевую длину. Синяя стрелка из центра шайбы показывает ускорение к центру петли.','mg + N = mv²/R;   v² = gR   ⇒   N = 0',circle(cx,cy,r,'none',dim)+circle(x,y,geometry.marker)+V(x,y,0,Math.min(57,r),'aᵣ',blue),true);
+  }
+ }else if(n===5){
+  const fs=70/(Math.max(m,b)*g),T=2*m*b*g/(m+b);
+  step('Оси двух грузов','Для левого груза положительное направление вверх, для правого — вниз. При таком выборе их проекции ускорения равны.','a₁ = a₂ = a',circle(316,55,34,'none',dim)+line(282,55,282,133)+line(350,55,350,133)+box(260,133,44,32)+box(328,133,44,32)+axis(165,165,0,-57,'x₁')+axis(467,132,0,57,'x₂'));
+  step('Добавляем тяжесть','На оба груза тяжесть действует вниз. Знаки проекций различны из-за выбора осей.','F₁ₓ = −m₁g;   F₂ₓ = +m₂g',V(282,149,0,m*g*fs,'m₁g',red,239,153+m*g*fs)+V(350,149,0,b*g*fs,'m₂g',red));
+  step('Добавляем натяжение','Нить тянет оба груза вверх. Модули натяжения равны для лёгкой нити и идеального блока.','T − m₁g = m₁a;   m₂g − T = m₂a',V(282,149,0,-T*fs,'T',blue,258,145-T*fs)+V(350,149,0,-T*fs,'T',blue));
+  const acc=g*(b-m)/(m+b);
+  step('Определяем направления','Знак результата определяет, совпадает ли ускорение с выбранной осью. При равных массах ускорение нулевое.','a = (m₂ − m₁)g/(m₁ + m₂) = '+value(acc)+' м/с²',V(272,149,0,-5*acc,'a₁',green)+V(363,149,0,5*acc,'a₂',green));
+ }else if(n===6||n===11){
+  const spring=n===11,speed=spring?6:3,u=m*speed/(m+b),w=Math.sqrt((params[n].k||1)/(m+b));
+  const pair=(x)=>cart(x,180)+cart(x+54,180,54,'#9fc9b7')+box(x+23,162,8,7,ink);
+  const road=floor(181)+axis(510,201,52,0,'x');
+  step('До удара','Первая тележка едет вправо, вторая покоится. Между ними ещё есть расстояние.','v₁ₓ = '+value(speed)+' м/с;   v₂ₓ = 0',road+cart(192,180)+cart(324,180,54,'#9fc9b7')+label(302,139,'v₂ = 0'));
+  step('Импульс до удара','Весь начальный импульс пары принадлежит первой тележке и направлен вправо.','pдо,ₓ = m₁v₁ = '+value(m*speed)+' кг·м/с',V(192,164,80,0,'p₁',green));
+  step('Во время контакта','Первая тележка теряет часть импульса, вторая получает столько же. Стрелки Δp показывают изменения импульсов за удар. Левая стрелка означает, что первая тележка замедляется.','Δp₁ₓ = −'+value(b*u)+' кг·м/с;   Δp₂ₓ = +'+value(b*u)+' кг·м/с',road+cart(270,180)+cart(324,180,54,'#9fc9b7')+V(270,164,-60,0,'Δp₁',red,171,154)+V(324,164,60,0,'Δp₂',red),true);
+  step('После сцепления','Тележки сцеплены и движутся вправо с одной скоростью u. Одна стрелка показывает суммарный импульс пары. У каждой тележки при этом есть свой импульс: m₁u и m₂u.','u = m₁v₁/(m₁ + m₂) = '+value(u)+' м/с;   pпары,ₓ = (m₁ + m₂)u = '+value(m*speed)+' кг·м/с',road+pair(320)+V(347,165,80,0,'p пары',blue),true);
+  if(spring){
+   step('Максимальное сжатие','Тележки остаются сцепленными. В точке максимального сжатия обе на мгновение останавливаются, а пружина толкает пару влево.','u = 0;   pпары = 0;   Fупр,x = −kxₘₐₓ = '+value(-params[n].k*u/w)+' Н',road+pair(361)+coil(442,510,166)+line(510,139,510,181,ink,4)+V(442,166,-62,0,'Fупр',red,348,149),true);
+  }
+ }else if(n===8){
+  const ox=310,oy=128,x=ox-500*d,right=410,betaDeg=params[n].beta,beta=betaDeg*pi/180;
+  const ux=Math.cos(beta),uy=Math.sin(beta),d2=.2*Math.sin(beta);
+  const F1=m*g,F2=F1*d/d2,Nx=-F2*ux,Ny=F1+F2*uy,Nmag=Math.hypot(Nx,Ny);
+  const fs=74/Math.max(40,F1,F2,Nmag);
+  const proj=(ox-right)*ux,footX=right+proj*ux,footY=oy+proj*uy;
+  step('Опора и плечи','Ось вращения проходит через O. Для наклонной силы плечо измеряется как кратчайшее расстояние до её линии действия.','d₁ = '+value(d)+' м;   β = '+value(betaDeg)+'°;   d₂ = r₂ sin β = '+value(d2)+' м',path('M310 131l-22 40h44Z','#becfc2')+line(85,128,510,128,ink,6)+circle(ox,oy,4,ink)+label(318,158,'O')+dash(x,96,ox,96)+label((x+ox)/2-10,89,'d₁')+line(right-95*ux,oy-95*uy,right+110*ux,oy+110*uy,dim,1.4,'5 4')+line(ox,oy,footX,footY,green,2.5)+label((ox+footX)/2-4,(oy+footY)/2-8,'d₂',green));
+  step('Левая нагрузка','Вертикальная сила слева создаёт положительный момент против часовой стрелки.','M₁ = +F₁d₁ = '+value(F1*d)+' Н·м',V(x,oy,0,F1*fs,'F₁',red));
+  step('Правая нагрузка','Сила F₂ действует под углом β к стержню. Для равновесия её момент должен компенсировать момент левой силы.','F₂d₂ = F₁d₁;   F₂ = '+value(F2)+' Н',V(right,oy,F2*ux*fs,F2*uy*fs,'F₂',red));
+  step('Реакция в опоре','Реакция опоры N компенсирует и вертикальную, и горизонтальную составляющие обеих нагрузок.','N⃗ = −(F⃗₁ + F⃗₂);   N = '+value(Nmag)+' Н',V(ox,oy,Nx*fs,-Ny*fs,'N',blue));
+ }else if(n===9){
+  if(fluidMode==='communicating'){
+   const rho1=params[9].rho1,rho2=params[9].rho2,h1=.12,h2=h1*rho1/rho2,pEq=rho1*g*h1;
+   const top=38,bottom=208,baseY=178,xL=195,xR=445,w=44,pxPerM=120/Math.max(h1,h2,.16);
+   const yL=baseY-h1*pxPerM,yR=baseY-h2*pxPerM;
+   const liq1='M'+(xL-w/2)+' '+yL+'H'+(xL+w/2)+'V'+baseY+'H'+(xL-w/2)+'Z';
+   const liq2='M'+(xL-w/2)+' '+baseY+'V'+bottom+'H'+(xR+w/2)+'V'+yR+'H'+(xR-w/2)+'V'+baseY+'H'+(xL+w/2)+'Z';
+   const tube=path(liq2,'#b7d9d4','#77aba2',1)+path(liq1,'#ebd2a7','#c2995c',1)+path('M'+(xL-w/2)+' '+top+'V'+bottom+'H'+(xR+w/2)+'V'+top,'none',ink,3.5)+path('M'+(xL+w/2)+' '+top+'V'+baseY+'H'+(xR-w/2)+'V'+top,'none',ink,3.5);
+   step('Две несмешивающиеся жидкости','В U-образной трубке находятся две жидкости с плотностями ρ₁ и ρ₂. Более плотная жидкость занимает нижнюю часть.','ρ₁ = '+value(rho1)+' кг/м³;   ρ₂ = '+value(rho2)+' кг/м³',tube+label(xL-14,yL-8,'ρ₁',red,13)+label(xR-14,yR-8,'ρ₂',blue,13));
+   step('Уровень равенства давлений','Проведём горизонталь через границу раздела. Ниже этой линии в обоих коленах находится одна и та же жидкость, поэтому давления на уровне равны.','p₁ = p₂ = '+value(pEq)+' Па',line(xL-45,baseY,xR+45,baseY,green,2,'6 4')+label(262,baseY-10,'p₁ = p₂',green,13));
+   step('Высоты столбов','Над границей раздела в левом колене столб высотой h₁, в правом — высотой h₂.','ρ₁gh₁ = ρ₂gh₂   ⇒   h₂ = h₁ · ρ₁/ρ₂ = '+value(h2)+' м',line(xL-34,yL,xL-34,baseY,red,2)+label(xL-74,(yL+baseY)/2,'h₁',red,14)+line(xR+34,yR,xR+34,baseY,blue,2)+label(xR+42,(yR+baseY)/2,'h₂',blue,14));
+   return slides;
+  }
+  step('Погружённый брусок','Выберем момент отпускания из покоя. Брусок целиком в воде. Положительное направление y — вверх.','Vпогр = 1 л',path('M136 74H481V226H136Z','#beded7',dim)+box(264,128,64,43)+axis(409,166,0,-68,'y'));
+  step('Сила тяжести','Тяжесть действует вниз. Её вертикальная проекция отрицательна.','Fтяж,y = −mg = '+value(-m*g)+' Н',V(296,150,0,7*m*g,'mg',red));
+  step('Сила Архимеда','Результирующая сил давления направлена вверх. Здесь она равна весу полного литра воды.','Fₐ,y = ρgV = 10 Н',V(296,150,0,-70,'Fₐ',blue));
+  step('Сумма проекций','В момент отпускания сопротивление равно нулю. Зелёная стрелка из центра бруска показывает равнодействующую.','ΣFᵧ = 10 − mg = '+value(10-m*g)+' Н',path('M136 74H481V226H136Z','#beded7',dim)+box(264,128,64,43)+V(296,150,0,-7*(10-m*g),'ΣF',green),true);
+ }else if(n===10){
+  const x=284,y=157,L=80,tx=-c,ty=s;
+  step('Нормаль и касательная','Груз отпущен справа от нижней точки. Положительную касательную τ направим в сторону равновесия, радиальную ось r — к подвесу.','θ = '+value(alpha)+'°',line(x-118*s,y-118*c,x,y)+circle(x-118*s,y-118*c,4,ink)+circle(x,y,10)+axis(x,y,98*tx,98*ty,'τ')+axis(x,y,-103*s,-103*c,'r'));
+  step('Тяжесть','Вертикальная тяжесть имеет тангенциальную и радиальную составляющие.','Fтяж = mg',V(x,y,0,L,'mg',red,x+12,y+L));
+  const dx=L*s*tx,dy=L*s*ty,rx=-dx,ry=L-dy;
+  step('Строим проекции','Из конца вектора тяжести проводим пунктиры параллельно касательной и нити. Зелёная составляющая возвращает груз к равновесию.','Fтяж,τ = mg sin θ;   Fтяж,r = −mg cos θ',dash(x,y+L,x+dx,y+dy)+dash(x,y+L,x+rx,y+ry)+V(x,y,dx,dy,'Fτ',green,x+dx-32,y+dy-5)+V(x,y,rx,ry,'F⊥','#79558b',x+rx+10,y+ry-12));
+  step('Натяжение нити','В момент отпускания скорость равна нулю. Натяжение компенсирует радиальную составляющую тяжести. В движении разность этих сил обеспечивает центростремительное ускорение.','T − mg cos θ = mv²/ℓ;   при v = 0: T = mg cos θ',V(x,y,-rx,-ry,'T',blue));
+ }else if(n===13){
+  const origin=320,A=65,edge=136,y=140;
+  const base=(x)=>floor(162)+line(edge,104,edge,162,ink,4)+dash(origin,87,origin,176)+label(origin-19,201,'x = 0')+coil(edge,x-23,y)+box(x-23,119,46,42);
+  step('Отклоняем груз','Оттянем груз вправо от положения равновесия и отпустим из покоя. Штриховая линия отмечает положение центра груза при свободной пружине.','x = +A = 0,04 м; v = 0',base(origin+A));
+  step('Сила при растяжении','Пружина тянет груз влево. Стрелка начинается в точке крепления пружины к грузу.','Fупр,x = −kA = −2 Н',V(origin+A-23,y,-60,0,'Fупр',red,origin+A-115,y-14));
+  step('Проходим равновесие','Пружина приняла исходную длину. Груз проходит центр влево с максимальным модулем скорости.','Fупр = 0; vₓ = −A√(k/m) = '+value(-.04*Math.sqrt(50/m))+' м/с',base(origin)+V(origin,y-7,-62,0,'v',green),true);
+  step('Сила при сжатии','В левом крайнем положении груз на мгновение остановился. Сжатая пружина толкает его вправо.','x = −A; Fупр,x = +kA = +2 Н',base(origin-A)+V(origin-A-23,y,60,0,'Fупр',red),true);
+ }
+ return slides;
+}
+function renderSlides(reveal=false){
+ const deck=vectorLesson(chapter),i=slidePositions[chapter],page=deck[i];
+ const visible=deck.slice(0,i+1);let start=0;visible.forEach((item,j)=>{if(item.newScene)start=j});
+ $('slideGraphic').innerHTML=visible.slice(start).map((item,j)=>'<g'+(reveal&&start+j===i?' class="newLayer"':'')+'>'+item.layer+'</g>').join('');
+ $('slideGraphic').setAttribute('aria-label',page.title+'. '+page.text);
+ $('slideCount').textContent='Шаг '+(i+1)+' из '+deck.length;
+ $('slideTitle').textContent=page.title;$('slideText').textContent=page.text;$('slideFormula').innerHTML=renderFormulaHtml(page.formula);
+ $('backSlide').disabled=i===0;$('nextSlide').disabled=i===deck.length-1;
+}
+function changeSlide(by){
+ slidePositions[chapter]=Math.max(0,Math.min(vectorLesson(chapter).length-1,slidePositions[chapter]+by));renderSlides(true);
+}
+function setMode(slides){
+ pause();slideMode=slides;$('movement').hidden=slides;$('slides').hidden=!slides;
+ $('modeMotion').setAttribute('aria-pressed',String(!slides));$('modeSlides').setAttribute('aria-pressed',String(slides));paint();
+}
+
+function paint(){
+ if(isStoryChapter(chapter))return;
+ if(slideMode)renderSlides();
+ $('drawing').innerHTML=draw(chapter,frame/last);markPlots(energyState(chapter,frame/last));
+ const physicalTime=energyState(chapter,frame/last).t;
+ $('scrub').value=frame;$('count').textContent='t = '+compact(physicalTime)+' / '+compact(energyState(chapter,1).t)+' с · '+frame+' / '+last;
+ $('prev').disabled=frame===0;$('next').disabled=frame===last;
+ $('play').textContent=raf!==null?'Ⅱ Пауза':frame===last?'↻ Сначала':'▶ Пуск';
+}
+function pause(){if(raf!==null)cancelAnimationFrame(raf);raf=null;previous=null}
+function seek(f){pause();position=Math.max(0,Math.min(1,f/last));frame=Math.round(position*last);paint()}
+function tick(now){
+ if(previous!==null)position=Math.min(1,position+(now-previous)*Number($('speed').value)/duration);
+ if(position>1-1e-10)position=1;previous=now;let next=Math.round(position*last);
+ if(next!==frame||position===1){frame=next;if(position===1)pause();paint()}
+ if(position<1)raf=requestAnimationFrame(tick);
+}
+function toggle(){if(raf!==null){pause();paint();return}if(position===1)seek(0);previous=null;raf=requestAnimationFrame(tick);paint()}
+function selectChapter(i){
+ const prevChapter=chapter;
+ if(!isStoryChapter(chapter))saved[chapter]=frame;
+ pause();stopStoryAnimation();
+ chapter=i;
+ $('mobile').value=i;
+ Array.from($('nav').querySelectorAll('button')).forEach((b,j)=>b.classList.toggle('active',i===chapterOrder[j]));
+ if(isStoryChapter(i)){
+  $('chapterContent').hidden=true;
+  $('storyBankChapter').hidden=false;
+  const num=chapterOrder.indexOf(i)+1;
+  $('storyMeta').textContent='Глава '+String(num).padStart(2,'0')+' / '+chapterOrder.length;
+  if(i===KIM16_CHAPTER){
+   $('storyChapterTitle').textContent='КИМы 1–6 · анимации';
+   $('storyChapterIntro').textContent='Интерактивные анимации к заданиям первой части ЕГЭ по механике (КИМ-01 — КИМ-06): графики, динамика, законы сохранения, статика, комплексный анализ и изменение величин с разбором главных подвохов.';
+  }else{
+   $('storyChapterTitle').textContent='Сюжеты типовых КИМов';
+   $('storyChapterIntro').textContent='Типовые сюжеты второй части ЕГЭ по механике (КИМ-21, КИМ-22, КИМ-26). Выберите карточку, чтобы открыть интерактивную симуляцию, физическую модель и расчётные формулы.';
+  }
+  if(prevChapter!==i){storyFilter='all';$('storyViewer').hidden=true;}
+  renderStoryFilters();renderStoryCatalog();
+  if(!$('storyViewer').hidden)paintStoryAnimation();
+  return;
+ }
+ $('chapterContent').hidden=false;
+ $('storyBankChapter').hidden=true;
+ const l=lessons[i],q=l.at(-1);
+ $('meta').textContent='Глава '+String(chapterOrder.indexOf(i)+1).padStart(2,'0')+' / '+chapterOrder.length;$('title').textContent=l[0][1];$('pic').setAttribute('aria-label',sceneNames[i]);
+ const givens=['v₀ = 2 м/с, a = 2 м/с². ','Без сопротивления воздуха. ','Радиус постоянен. ','Сила тяги 6 Н. ','Брусок скользит по неподвижной плоскости. ','Нить и блок идеальны. ','Тележки 2 и 1 кг, начальные скорости 3 и 0 м/с. ','Шайба скользит без трения. ','Ось проходит через O. ','Масса бруска 0,60 кг, объём 1 л. ','Длина нити постоянна. ','Массы 1 и 2 кг, скорости до сцепления 6 и 0 м/с. ','Высота старта 5 м, g = 10 м/с². ','Жёсткость пружины постоянна. '];$('question').textContent=givens[i]+q[0];$('quiz').open=false;
+ function feedback(){const a=answers[i];$('feedback').innerHTML=a===undefined?'':(a===+q[4]?'Верно. ':'Попробуйте ещё раз. ')+renderFormulaHtml(q[5]);Array.from($('options').children).forEach((b,j)=>b.classList.toggle('chosen',a===j))}
+ $('options').replaceChildren();q.slice(1,4).forEach((o,j)=>$('options').append(button(o,()=>{answers[i]=j;feedback()})));feedback();controlsForChapter();renderGuide();seek(saved[i]||0);
+}
+chapterOrder.forEach((i,j)=>{
+ const title=i===STORY_CHAPTER?'Сюжеты типовых КИМов':i===KIM16_CHAPTER?'КИМы 1–6 · анимации':lessons[i][0][0];
+ const b=button('',()=>selectChapter(i));
+ b.innerHTML='<span>'+String(j+1).padStart(2,'0')+'</span>'+title;
+ $('nav').append(b);$('mobile').add(new Option(String(j+1).padStart(2,'0')+'. '+title,i));
+});
+$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('play').onclick=toggle;
+$('scrub').oninput=e=>seek(Number(e.target.value));$('mobile').onchange=e=>selectChapter(Number(e.target.value));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopStoryAnimation();if(isStoryChapter(chapter))paintStoryAnimation();else paint()}});
+document.addEventListener('keydown',e=>{if(['SELECT','INPUT','BUTTON','SUMMARY'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(isStoryChapter(chapter)){
+  if($('storyViewer').hidden)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seekStoryAnimation(storyAnimationFrame+(e.key==='ArrowRight'?1:-1))}
+  if(e.code==='Space'){e.preventDefault();toggleStoryAnimation()}
+  return;
+ }
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const delta=e.key==='ArrowRight'?1:-1;if(slideMode)changeSlide(delta);else seek(frame+delta)}
+ if(!slideMode&&e.code==='Space'){e.preventDefault();toggle()}});
+$('modeMotion').onclick=()=>setMode(false);$('modeSlides').onclick=()=>setMode(true);
+$('backSlide').onclick=()=>changeSlide(-1);$('nextSlide').onclick=()=>changeSlide(1);
+renderStoryFilters();
+renderStoryCatalog();
+selectChapter(0);
+</script></html>
